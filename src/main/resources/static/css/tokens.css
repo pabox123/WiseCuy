@@ -1,0 +1,133 @@
+/* ==========================================================================
+   WiseCuy - Design Tokens
+   Basado en el Manual de Identidad Icesi 2026 (páginas 29-34)
+   ========================================================================== */
+
+:root {
+  /* ---- Colores Principales (Paleta Principal) ---- */
+  --color-azul-icesi: #5454e9;
+  --color-blanco: #ffffff;
+  --color-negro: #000000;
+
+  /* ---- Colores Complementarios ---- */
+  --color-amarillo-icesi: #e4eb60;
+  --color-naranja-icesi: #e9683b;
+  --color-morado-icesi: #865cf0;
+  --color-verde-icesi: #4cb979;
+  --color-gris-1: #88898c;
+  --color-gris-2: #cecfd4;
+
+  /* ---- Derivados (tintes muy claros del Azul Icesi) ---- */
+  --color-azul-icesi-tint-05: #f0f0fc;  /* 5% - fondos suaves */
+  --color-azul-icesi-tint-10: #e1e1f9;  /* 10% */
+  --color-azul-icesi-tint-20: #c3c3f3;  /* 20% */
+
+  /* ---- Semánticos (mapeo Figma -> Marca) ---- */
+  --color-fondo-principal: var(--color-blanco);
+  --color-fondo-principal-negativo: var(--color-azul-icesi);
+  --color-fondo-recuadro: var(--color-blanco);
+  --color-borde: var(--color-gris-2);
+  --color-titulo: var(--color-azul-icesi);
+  --color-subtitulo: var(--color-azul-icesi);
+  --color-texto: var(--color-negro);
+  --color-texto-sobre-azul: var(--color-blanco);
+  --color-texto-sobre-amarillo: var(--color-azul-icesi);
+  --color-acento-correcto: var(--color-verde-icesi);
+  --color-acento-incorrecto: var(--color-naranja-icesi);
+  --color-acento-ia-online: var(--color-morado-icesi);
+  --color-acento-cuypoints: var(--color-amarillo-icesi);
+  --color-acento-cuypoints-texto: var(--color-azul-icesi);
+
+  /* ---- Tipografía ---- */
+  --font-family-base: 'Plus Jakarta Sans', Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Tamaños base (Figma: título 64, subtítulo 30, texto 25, aviso 32, botones 40/30/20) */
+  --fs-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);     /* ~12-14px */
+  --fs-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);        /* ~14-16px */
+  --fs-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);        /* ~16-18px */
+  --fs-lg: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);       /* ~18-20px */
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);        /* ~20-24px */
+  --fs-2xl: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);         /* ~24-30px */
+  --fs-3xl: clamp(1.875rem, 1.5rem + 1.875vw, 2.5rem);     /* ~30-40px */
+  --fs-4xl: clamp(2.5rem, 2rem + 2.5vw, 4rem);             /* ~40-64px */
+
+  /* ---- Espaciado ---- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* ---- Bordes y Radio ---- */
+  --radius-sm: 0.375rem;   /* 6px */
+  --radius-md: 0.5rem;     /* 8px */
+  --radius-lg: 0.75rem;    /* 12px */
+  --radius-xl: 1rem;       /* 16px */
+  --radius-2xl: 1.5rem;    /* 24px */
+  --radius-full: 9999px;
+
+  --border-width: 1px;
+  --border-width-thick: 2px;
+
+  /* ---- Sombras ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-subtitle: 0 2px 4px rgba(84, 84, 233, 0.15); /* drop shadow sutil para subtítulos */
+
+  /* ---- Transiciones ---- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  /* ---- Z-index ---- */
+  --z-dropdown: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+
+  /* ---- Layout ---- */
+  --header-height: 72px;
+  --sidebar-width: 280px;
+  --container-max: 1440px;
+  --container-padding: var(--space-6);
+}
+
+/* Modo "negativo" (fondo azul, texto blanco) para home, selector modo, tienda */
+.negativo {
+  --color-fondo-principal: var(--color-azul-icesi);
+  --color-fondo-recuadro: rgba(255, 255, 255, 0.1);
+  --color-borde: rgba(255, 255, 255, 0.2);
+  --color-titulo: var(--color-blanco);
+  --color-subtitulo: var(--color-blanco);
+  --color-texto: var(--color-blanco);
+  --color-texto-sobre-azul: var(--color-blanco);
+}
+
+/* Focus visible para accesibilidad */
+:focus-visible {
+  outline: 3px solid var(--color-amarillo-icesi);
+  outline-offset: 2px;
+}
+
+/* Reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

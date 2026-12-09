@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Ranking - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/ranking.css}">
+</head>
+<body class="ranking-screen">
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+      <span class="navbar-brand-text">WiseCuy</span>
+    </a>
+    <div class="navbar-actions">
+      <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        350,987
+      </span>
+    </div>
+  </nav>
+
+  <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+  <main class="ranking-main" id="main-content" role="main">
+    <header class="ranking-header">
+      <div>
+        <h1 class="ranking-title">Ranking</h1>
+        <p class="ranking-subtitle">Compite con estudiantes de todo el país</p>
+      </div>
+    </header>
+
+    <div class="ranking-grid">
+      <!-- Columna 1: Top 10 -->
+      <section class="top10-section" aria-labelledby="top10-title">
+        <h2 id="top10-title" class="top10-title">Top 10</h2>
+        <div class="top10-list" role="list" aria-label="Top 10 jugadores">
+          <div class="top10-item" role="listitem">
+            <span class="top10-position gold">1</span>
+            <span class="top10-name">Juandb20</span>
+            <span class="top10-score">3007</span>
+          </div>
+          <div class="top10-item" role="listitem">
+            <span class="top10-position silver">2</span>
+            <span class="top10-name">ElPabox</span>
+            <span class="top10-score">3000</span>
+          </div>
+          <div class="top10-item" role="listitem">
+            <span class="top10-position bronze">3</span>
+            <span class="top10-name">Valiap</span>
+            <span class="top10-score">2500</span>
+          </div>
+          <div class="top10-item" role="listitem">
+            <span class="top10-position">4</span>
+            <span class="top10-name">Manum</span>
+            <span class="top10-score">2000</span>
+          </div>
+          <div class="top10-item" role="listitem">
+            <span class="top10-position">5</span>
+            <span class="top10-name">esclpm</span>
+            <span class="top10-score">1900</span>
+          </div>
+          <div class="top10-item" role="listitem">
+            <span class="top10-position">6</span>
+            <span class="top10-name">jhonnn099</span>
+            <span class="top10-score">1850</span>
+          </div>
+          <div class="top10-item" role="listitem">
+            <span class="top10-position">7</span>
+            <span class="top10-name">krystalAngely._</span>
+            <span class="top10-score">1800</span>
+          </div>
+          <div class="top10-item" role="listitem">
+            <span class="top10-position">8</span>
+            <span class="top10-name">lakbra69</span>
+            <span class="top10-score">1750</span>
+          </div>
+          <div class="top10-item" role="listitem">
+            <span class="top10-position">9</span>
+            <span class="top10-name">fred4_</span>
+            <span class="top10-score">1700</span>
+          </div>
+          <div class="top10-item" role="listitem">
+            <span class="top10-position">10</span>
+            <span class="top10-name">clavo_m.9760</span>
+            <span class="top10-score">1650</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Columna 2: Podio + Chips usuario -->
+      <section class="podium-section" aria-labelledby="podium-title">
+        <div class="podium-card">
+          <h2 id="podium-title" class="podium-title">Mejores cuyes</h2>
+          <div class="podium" role="list" aria-label="Podio de los 3 mejores">
+            <div class="podium-place second" role="listitem">
+              <div class="podium-avatar avatar-placeholder" aria-hidden="true">
+                <span style="font-size: var(--fs-3xl); font-weight: var(--font-weight-extrabold);">JP</span>
+              </div>
+              <p class="podium-name">Juandb20</p>
+              <p class="podium-score">3007 pts</p>
+            </div>
+            <div class="podium-place first" role="listitem">
+              <div class="podium-avatar avatar-placeholder" aria-hidden="true">
+                <span style="font-size: var(--fs-4xl); font-weight: var(--font-weight-extrabold);">EP</span>
+              </div>
+              <p class="podium-name">ElPabox</p>
+              <p class="podium-score">3000 pts</p>
+            </div>
+            <div class="podium-place third" role="listitem">
+              <div class="podium-avatar avatar-placeholder" aria-hidden="true">
+                <span style="font-size: var(--fs-2xl); font-weight: var(--font-weight-extrabold);">VA</span>
+              </div>
+              <p class="podium-name">Valiap</p>
+              <p class="podium-score">2500 pts</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="user-chips" aria-label="Tus estadísticas">
+          <div class="user-chip">
+            <span class="user-chip-label">Tu rango</span>
+            <span class="user-chip-value">#2</span>
+          </div>
+          <div class="user-chip">
+            <span class="user-chip-label">Tu racha</span>
+            <span class="user-chip-value purple">4 mordidas</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Columna 3: Grupos de estudio + Amigos -->
+      <section class="grupos-section" aria-label="Grupos de estudio y amigos">
+        <div class="grupos-card">
+          <h2 class="grupos-title">Grupos de estudio destacados</h2>
+          <div class="grupo-list" role="list" aria-label="Grupos destacados">
+            <div class="grupo-item" role="listitem">
+              <div class="grupo-info">
+                <div class="grupo-avatar" aria-hidden="true">G1</div>
+                <span class="grupo-name">GE #1</span>
+              </div>
+              <span class="grupo-score">4789</span>
+              <button class="grupo-btn outline" type="button" aria-label="Unirse a GE #1">Unirse</button>
+            </div>
+            <div class="grupo-item" role="listitem">
+              <div class="grupo-info">
+                <div class="grupo-avatar" aria-hidden="true">G2</div>
+                <span class="grupo-name">GE #2</span>
+              </div>
+              <span class="grupo-score">3400</span>
+              <button class="grupo-btn outline" type="button" aria-label="Unirse a GE #2">Unirse</button>
+            </div>
+            <div class="grupo-item" role="listitem">
+              <div class="grupo-info">
+                <div class="grupo-avatar" aria-hidden="true">G3</div>
+                <span class="grupo-name">GE #3</span>
+              </div>
+              <span class="grupo-score">2800</span>
+              <button class="grupo-btn outline" type="button" aria-label="Unirse a GE #3">Unirse</button>
+            </div>
+            <div class="grupo-item" role="listitem">
+              <div class="grupo-info">
+                <div class="grupo-avatar" aria-hidden="true">G4</div>
+                <span class="grupo-name">GE #4</span>
+              </div>
+              <span class="grupo-score">2100</span>
+              <button class="grupo-btn outline" type="button" aria-label="Unirse a GE #4">Unirse</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grupos-card">
+          <h2 class="grupos-title">Tus grupos de estudio</h2>
+          <div class="grupo-list" role="list" aria-label="Tus grupos">
+            <div class="grupo-item" role="listitem">
+              <div class="grupo-info">
+                <div class="grupo-avatar" aria-hidden="true">G3</div>
+                <span class="grupo-name">GE #3</span>
+              </div>
+              <span class="grupo-score">9760</span>
+              <span class="grupo-name" style="color: var(--color-verde-icesi); font-weight: var(--font-weight-bold);">Crok</span>
+            </div>
+            <div class="grupo-item" role="listitem">
+              <div class="grupo-info">
+                <div class="grupo-avatar" aria-hidden="true">G1</div>
+                <span class="grupo-name">GE #1</span>
+              </div>
+              <span class="grupo-score">4789</span>
+              <span class="grupo-name" style="color: var(--color-verde-icesi); font-weight: var(--font-weight-bold);">Crok</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grupos-card">
+          <h2 class="grupos-title">Amigos conectados</h2>
+          <div class="amigos-list" role="list" aria-label="Amigos conectados">
+            <div class="amigo-item" role="listitem">
+              <div class="amigo-avatar" aria-hidden="true">JD</div>
+              <div class="amigo-info">
+                <span class="amigo-name">juandb20</span>
+                <span class="amigo-status online">Estudiando Unidad 2</span>
+              </div>
+            </div>
+            <div class="amigo-item" role="listitem">
+              <div class="amigo-avatar" aria-hidden="true">VA</div>
+              <div class="amigo-info">
+                <span class="amigo-name">Valiap</span>
+                <span class="amigo-status online">En partida Online</span>
+              </div>
+            </div>
+            <div class="amigo-item" role="listitem">
+              <div class="amigo-avatar" aria-hidden="true">MN</div>
+              <div class="amigo-info">
+                <span class="amigo-name">Manum</span>
+                <span class="amigo-status">Hace 10 min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

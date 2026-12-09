@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Método de Pago - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/tienda.css}">
+</head>
+<body class="pago-screen">
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+      <span class="navbar-brand-text">WiseCuy</span>
+    </a>
+    <div class="navbar-actions">
+      <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        350,987
+      </span>
+    </div>
+  </nav>
+
+  <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+  <main class="pago-main" id="main-content" role="main">
+    <header class="pago-header">
+      <h1 class="pago-title">ESCOJA UN MÉTODO DE PAGO</h1>
+    </header>
+
+    <div class="pago-options" role="radiogroup" aria-label="Métodos de pago disponibles">
+      <button type="button" class="pago-option puntos-colombia" role="radio" aria-checked="false" aria-label="Usar Puntos Colombia">
+        <div class="pago-option-icon" aria-hidden="true">
+          <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" style="height: 32px;">
+        </div>
+        <span>USAR PUNTOS COLOMBIA</span>
+      </button>
+
+      <button type="button" class="pago-option cuypoints" role="radio" aria-checked="false" aria-label="Redimir CuyPoints">
+        <div class="pago-option-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <span>REDIMIR CUYPOINTS</span>
+      </button>
+    </div>
+  </main>
+</body>
+</html>

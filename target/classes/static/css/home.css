@@ -1,0 +1,210 @@
+/* ==========================================================================
+   WiseCuy - Home Screen Styles
+   ========================================================================== */
+
+.home-screen {
+  background: var(--color-azul-icesi);
+  color: var(--color-blanco);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-height) + var(--space-12)) var(--container-padding) var(--space-16);
+  text-align: center;
+}
+
+.home-logo {
+  margin-bottom: var(--space-10);
+}
+
+.home-logo-text {
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-blanco);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.home-logo-sub {
+  font-size: var(--fs-xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-amarillo-icesi);
+  margin-top: var(--space-2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  max-width: 600px;
+  width: 100%;
+}
+
+.home-btn {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  background: rgba(255, 255, 255, 0.1);
+  border: var(--border-width) solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-2xl);
+  color: var(--color-blanco);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--fs-2xl);
+  transition: all var(--transition-base);
+  text-align: center;
+}
+
+.home-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.home-btn-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-blanco);
+  border-radius: var(--radius-xl);
+  color: var(--color-azul-icesi);
+}
+
+.home-btn-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.home-footer {
+  padding: var(--space-8);
+  border-top: var(--border-width) solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.home-footer img {
+  height: 24px;
+  opacity: 0.7;
+}
+
+/* Modal PLAY */
+#play-modal .modal-content {
+  max-width: 420px;
+  text-align: center;
+}
+
+.play-modal-title {
+  font-size: var(--fs-3xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-azul-icesi);
+  margin-bottom: var(--space-2);
+}
+
+.play-modal-subtitle {
+  color: var(--color-gris-1);
+  margin-bottom: var(--space-8);
+}
+
+.play-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.play-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-blanco);
+  border: var(--border-width) solid var(--color-borde);
+  border-radius: var(--radius-xl);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--fs-xl);
+  color: var(--color-azul-icesi);
+  transition: all var(--transition-fast);
+  width: 100%;
+}
+
+.play-option:hover {
+  background: var(--color-azul-icesi-tint-05);
+  border-color: var(--color-azul-icesi);
+  transform: translateX(4px);
+}
+
+.play-option.ia {
+  color: var(--color-morado-icesi);
+}
+
+.play-option.ia:hover {
+  border-color: var(--color-morado-icesi);
+  background: rgba(134, 92, 240, 0.05);
+}
+
+.play-option.online {
+  color: var(--color-verde-icesi);
+}
+
+.play-option.online:hover {
+  border-color: var(--color-verde-icesi);
+  background: rgba(76, 185, 121, 0.05);
+}
+
+.play-option-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-azul-icesi-tint-05);
+  color: var(--color-azul-icesi);
+}
+
+.play-option.ia .play-option-icon {
+  background: rgba(134, 92, 240, 0.1);
+  color: var(--color-morado-icesi);
+}
+
+.play-option.online .play-option-icon {
+  background: rgba(76, 185, 121, 0.1);
+  color: var(--color-verde-icesi);
+}
+
+@media (max-width: 768px) {
+  .home-buttons {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+  .home-btn {
+    aspect-ratio: 3/1;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: var(--space-5) var(--space-8);
+    font-size: var(--fs-xl);
+  }
+  .home-btn-icon {
+    width: 56px;
+    height: 56px;
+  }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Estudiar - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/estudiar.css}">
+</head>
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+        <span class="navbar-brand-text">WiseCuy</span>
+      </a>
+      <div class="navbar-actions">
+        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          350,987
+        </span>
+      </div>
+    </nav>
+
+    <!-- Volver / Inicio -->
+    <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+    <div class="estudiar-layout">
+      <!-- Sidebar Unidades -->
+      <th:block th:replace="~{fragments/sidebar-unidades :: sidebar-unidades}"/>
+
+      <!-- Contenido Principal -->
+      <main class="dashboard-content" id="main-content" role="main">
+        <header class="dashboard-header">
+          <h1 class="dashboard-title">Estudiar</h1>
+          <div class="dashboard-search" role="search" aria-label="Buscar tema para estudiar">
+            <svg class="dashboard-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" class="dashboard-search-input" placeholder="Buscar un tema para estudiar" aria-label="Buscar un tema para estudiar">
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          <!-- Columna izquierda: Actividad Reciente -->
+          <section class="activity-section" aria-labelledby="activity-title">
+            <h2 id="activity-title" class="activity-title">Actividad reciente</h2>
+            <p class="subtitle" style="font-size: var(--fs-lg); margin-bottom: var(--space-4); color: var(--color-gris-1);">Temas estudiados previamente</p>
+            <div class="activity-list">
+              <div class="activity-item">
+                <span class="activity-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </span>
+                <span>Culturas Prehispánicas (Muiscas, Tayronas, Quimbayas)</span>
+              </div>
+              <div class="activity-item">
+                <span class="activity-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </span>
+                <span>La Colonia y el Grito de Independencia</span>
+              </div>
+              <div class="activity-item">
+                <span class="activity-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </span>
+                <span>La Gran Colombia y el Siglo XIX</span>
+              </div>
+              <div class="activity-item">
+                <span class="activity-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </span>
+                <span>El Siglo XX: Violencia y Frente Nacional</span>
+              </div>
+              <div class="activity-item">
+                <span class="activity-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </span>
+                <span>Colombia Contemporánea y Proceso de Paz</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Columna derecha: Cuestionario de práctica -->
+          <aside class="practice-card" aria-labelledby="practice-title">
+            <header class="practice-header">
+              <h2 id="practice-title" class="practice-title">Cuestionario de práctica</h2>
+            </header>
+            <p class="practice-question">¿Qué batalla, librada el 7 de agosto de 1819, es considerada la que selló la independencia de Colombia?</p>
+            <div class="practice-options">
+              <button class="practice-option" type="button">
+                <span class="practice-option-letter">a</span>
+                <span>Batalla de Pichincha</span>
+              </button>
+              <button class="practice-option" type="button">
+                <span class="practice-option-letter">b</span>
+                <span>Batalla de Boyacá</span>
+              </button>
+              <button class="practice-option" type="button">
+                <span class="practice-option-letter">c</span>
+                <span>El Bogotazo</span>
+              </button>
+            </div>
+            <a th:href="@{/estudiar/cuestionario}" class="btn btn-primary btn-lg practice-btn">
+              Pregunta Siguiente
+            </a>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

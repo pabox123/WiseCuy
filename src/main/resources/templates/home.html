@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body class="home-screen">
+  <!-- Navbar -->
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+      <span class="navbar-brand-text">WiseCuy</span>
+    </a>
+  </nav>
+
+  <main class="home-main" id="main-content" role="main">
+    <div class="home-logo">
+      <h1 class="home-logo-text">WiseCuy</h1>
+      <p class="home-logo-sub">Estudia. Juega. Gana.</p>
+    </div>
+
+    <div class="home-buttons" role="list" aria-label="Opciones principales">
+      <a th:href="@{/estudiar}" class="home-btn" role="listitem" aria-label="Estudiar - Repasa unidades y practica">
+        <span class="home-btn-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span>Estudiar</span>
+      </a>
+
+      <a href="#play-modal" class="home-btn" role="listitem" aria-label="Jugar - Modo IA u Online">
+        <span class="home-btn-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </span>
+        <span>Jugar</span>
+      </a>
+
+      <a th:href="@{/tienda}" class="home-btn" role="listitem" aria-label="Tienda - Avatares y CuyPoints">
+        <span class="home-btn-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+        </span>
+        <span>Tienda</span>
+      </a>
+
+      <a th:href="@{/ranking}" class="home-btn" role="listitem" aria-label="Ranking - Top 10 y podio">
+        <span class="home-btn-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+        </span>
+        <span>Ranking</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="home-footer" role="contentinfo">
+    <span>Universidad Icesi - Cali</span>
+    <img th:src="@{/img/icesi-logo.svg}" alt="Logo Universidad Icesi" width="80" height="24">
+  </footer>
+
+  <!-- Modal PLAY (CSS :target) -->
+  <div id="play-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="play-modal-title">
+    <div class="modal-overlay" aria-hidden="true"></div>
+    <div class="modal-content">
+      <a href="#" class="modal-close" aria-label="Cerrar modal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </a>
+      <h2 id="play-modal-title" class="play-modal-title">PLAY</h2>
+      <p class="play-modal-subtitle">Selecciona un modo de juego</p>
+      <div class="play-options">
+        <a th:href="@{/jugar/ia}" class="play-option ia" aria-label="Jugar contra IA">
+          <span class="play-option-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+          </span>
+          <span>IA</span>
+        </a>
+        <a th:href="@{/jugar/online}" class="play-option online" aria-label="Jugar Online">
+          <span class="play-option-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </span>
+          <span>Online</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

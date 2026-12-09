@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Placeholder genérico de cuy -->
+  <circle cx="100" cy="100" r="90" fill="#e1e1f9"/>
+  <ellipse cx="100" cy="130" rx="50" ry="40" fill="#c3c3f3"/>
+  <ellipse cx="75" cy="90" rx="15" ry="18" fill="#5454e9"/>
+  <ellipse cx="125" cy="90" rx="15" ry="18" fill="#5454e9"/>
+  <ellipse cx="75" cy="92" rx="6" ry="7" fill="#ffffff"/>
+  <ellipse cx="125" cy="92" rx="6" ry="7" fill="#ffffff"/>
+  <ellipse cx="100" cy="120" rx="8" ry="6" fill="#e9683b"/>
+  <ellipse cx="90" cy="140" rx="5" ry="3" fill="#e9683b"/>
+  <ellipse cx="110" cy="140" rx="5" ry="3" fill="#e9683b"/>
+</svg>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>IA Incorrecto - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/jugar.css}">
+</head>
+<body>
+  <div class="page">
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+        <span class="navbar-brand-text">WiseCuy</span>
+      </a>
+      <div class="navbar-actions">
+        <a href="#canjear" class="btn btn-ghost" aria-label="Canjear a Puntos Colombia">
+          <span class="chip chip-accent" style="font-size: var(--fs-xs);">
+            <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" style="height: 14px; margin-right: var(--space-1);">
+            Canjear a:
+          </span>
+        </a>
+        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          350,987
+        </span>
+      </div>
+    </nav>
+
+    <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+    <div class="jugar-layout">
+      <aside class="sidebar jugar-sidebar" aria-label="Panel de juego IA">
+        <div class="jugar-sidebar-section">
+          <h3 class="jugar-sidebar-title">Regreso a unidades de estudio</h3>
+          <nav class="sidebar-nav" aria-label="Selección de unidad">
+            <button type="button" class="jugar-unit-btn active" aria-pressed="true">UNIDAD 1</button>
+            <button type="button" class="jugar-unit-btn" aria-pressed="false">UNIDAD 2</button>
+            <button type="button" class="jugar-unit-btn" aria-pressed="false">UNIDAD 3</button>
+            <button type="button" class="jugar-unit-btn" aria-pressed="false">UNIDAD 4</button>
+          </nav>
+        </div>
+        <div class="jugar-sidebar-section">
+          <div class="stats-box" aria-label="Estadísticas de juego">
+            <div class="stats-item">
+              <span class="stats-label">Puntuación</span>
+              <span class="stats-value purple">60</span>
+            </div>
+            <div class="stats-item">
+              <span class="stats-label">Respuestas Correctas</span>
+              <span class="stats-value">15/20</span>
+            </div>
+            <div class="stats-item">
+              <span class="stats-label">Temas Débiles</span>
+              <span class="stats-value" style="color: var(--color-naranja-icesi); font-weight: var(--font-weight-semibold);">Tema A y Tema B</span>
+            </div>
+          </div>
+        </div>
+        <div class="jugar-sidebar-section">
+          <a href="#" class="canjear-box" id="canjear" aria-label="Canjear a Puntos Colombia">
+            <p class="canjear-label">Canjear a:</p>
+            <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" class="canjear-logo">
+          </a>
+        </div>
+        <div class="jugar-sidebar-section">
+          <button type="button" class="btn btn-error finish-btn" aria-label="Terminar modo práctica">
+            Terminar modo práctica
+          </button>
+        </div>
+      </aside>
+
+      <main class="jugar-content" id="main-content" role="main">
+        <header class="jugar-header">
+          <div>
+            <h1 class="jugar-title">Jugar contra IA</h1>
+            <p class="jugar-unit">Unidad 1: Los Pueblos Originarios y la Conquista</p>
+          </div>
+        </header>
+
+        <div class="jugar-main">
+          <section class="jugar-question-card" aria-labelledby="ia-question">
+            <h2 id="ia-question" class="jugar-question-text">¿Qué cultura prehispánica colombiana es asociada con la leyenda de "El Dorado" debido a sus rituales con oro en la laguna de Guatavita?</h2>
+          </section>
+
+          <section class="jugar-rival" aria-labelledby="rival-name">
+            <h3 id="rival-name" class="visually-hidden">Rival IA</h3>
+            <div class="jugar-rival-avatar avatar-placeholder" aria-hidden="true">
+              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                <line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+            </div>
+            <p class="jugar-rival-name">CuyBot IA</p>
+          </section>
+
+          <div class="jugar-options" role="radiogroup" aria-label="Opciones de respuesta">
+            <button type="button" class="jugar-option" role="radio" aria-checked="false" disabled>
+              <span class="jugar-option-letter">a</span>
+              <span>Cultura Quimbaya</span>
+            </button>
+            <button type="button" class="jugar-option incorrect" role="radio" aria-checked="true" disabled>
+              <span class="jugar-option-letter">b</span>
+              <span>Cultura Muisca</span>
+            </button>
+            <button type="button" class="jugar-option correct" role="radio" aria-checked="false" disabled>
+              <span class="jugar-option-letter">c</span>
+              <span>Cultura Tairona</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal resultado incorrecto -->
+    <div id="ia-result-incorrect" class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="ia-result-title">
+      <div class="modal-overlay" aria-hidden="true"></div>
+      <div class="modal-content ia-result-content">
+        <a href="/jugar/ia" class="modal-close" aria-label="Cerrar resultado">×</a>
+        <div class="result-icon error" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h2 id="ia-result-title" class="ia-result-title error">¡Incorrecto!</h2>
+        <p class="ia-result-message">La respuesta correcta es Cultura Muisca.</p>
+        <div class="ia-result-actions">
+          <a th:href="@{/jugar/ia}" class="btn btn-error btn-lg" aria-label="Intentar de nuevo">
+            Intentar de nuevo
+          </a>
+          <a th:href="@{/jugar/ia}" class="btn btn-primary btn-lg" aria-label="Siguiente pregunta">
+            SIGUIENTE PREGUNTA
+          </a>
+        </div>
+      </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WiseCuy - Plataforma de estudio para estudiantes de la Universidad Icesi">
+  <title th:text="${pageTitle} + ' | WiseCuy'">WiseCuy</title>
+
+  <!-- Preconnect para Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS: tokens -> base -> components -> screen-specific -->
+  <link rel="stylesheet" th:href="@{/css/tokens.css}">
+  <link rel="stylesheet" th:href="@{/css/base.css}">
+  <link rel="stylesheet" th:href="@{/css/components.css}">
+
+  <!-- Fragmento para CSS específico de pantalla -->
+  <th:block th:replace="~{fragments/screen-css :: screen-css}"/>
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" th:href="@{/img/cuy-placeholder.svg}">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>

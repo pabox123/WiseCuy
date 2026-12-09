@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Convertir CuyPoints - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/tienda.css}">
+</head>
+<body class="convertir-screen">
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+      <span class="navbar-brand-text">WiseCuy</span>
+    </a>
+    <div class="navbar-actions">
+      <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        350,987
+      </span>
+    </div>
+  </nav>
+
+  <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+  <main class="convertir-main" id="main-content" role="main">
+    <header class="convertir-header">
+      <div class="convertir-logo">
+        <span class="convertir-logo-text">WiseCuy</span>
+        <span style="color: var(--color-amarillo-icesi); font-weight: var(--font-weight-extrabold);">+</span>
+        <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" class="convertir-logo-puntos">
+      </div>
+      <h1 class="convertir-title">Convierte tus CuyPoints a Puntos Colombia</h1>
+    </header>
+
+    <div class="convertir-balance" aria-label="Saldo actual de CuyPoints">
+      <p class="convertir-balance-label">Tus CuyPoints</p>
+      <p class="convertir-balance-value">350,987</p>
+    </div>
+
+    <form class="convertir-form" aria-label="Formulario de conversión">
+      <div class="convertir-input-group">
+        <label for="cantidad" class="convertir-input-label">Ingrese cantidad de CuyPoints a transformar</label>
+        <div class="convertir-input-wrapper">
+          <input type="number" id="cantidad" name="cantidad" class="convertir-input" placeholder="0" min="0" max="350987" aria-describedby="cantidad-help" required>
+        </div>
+      </div>
+
+      <div class="convertir-shortcuts" role="group" aria-label="Atajos de cantidad">
+        <button type="button" class="convertir-shortcut" aria-label="Atajo 500 CuyPoints">500</button>
+        <button type="button" class="convertir-shortcut" aria-label="Atajo 1000 CuyPoints">1000</button>
+        <button type="button" class="convertir-shortcut" aria-label="Atajo 5000 CuyPoints">5000</button>
+        <button type="button" class="convertir-shortcut" aria-label="Atajo 10000 CuyPoints">10000</button>
+      </div>
+
+      <button type="submit" class="btn btn-warning convertir-submit" aria-label="Realizar conversión de CuyPoints a Puntos Colombia">
+        REALIZAR CONVERSIÓN
+      </button>
+    </form>
+  </main>
+</body>
+</html>

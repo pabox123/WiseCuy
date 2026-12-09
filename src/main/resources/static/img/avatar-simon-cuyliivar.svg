@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Simón Cuylívar -->
+  <circle cx="100" cy="100" r="90" fill="#e1e1f9"/>
+  <ellipse cx="100" cy="130" rx="50" ry="40" fill="#c3c3f3"/>
+  <ellipse cx="75" cy="90" rx="15" ry="18" fill="#5454e9"/>
+  <ellipse cx="125" cy="90" rx="15" ry="18" fill="#5454e9"/>
+  <ellipse cx="75" cy="92" rx="6" ry="7" fill="#ffffff"/>
+  <ellipse cx="125" cy="92" rx="6" ry="7" fill="#ffffff"/>
+  <ellipse cx="100" cy="120" rx="8" ry="6" fill="#e9683b"/>
+  <!-- Bigote libertador -->
+  <path d="M 75 125 Q 100 110 125 125" stroke="#333333" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Sombrero militar -->
+  <path d="M 55 75 L 145 75 L 140 50 Q 100 30 60 50 Z" fill="#e9683b"/>
+  <rect x="60" y="72" width="80" height="6" fill="#e4eb60"/>
+</svg>

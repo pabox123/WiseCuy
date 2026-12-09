@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Unidad 1 - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/estudiar.css}">
+</head>
+<body>
+  <div class="page">
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+        <span class="navbar-brand-text">WiseCuy</span>
+      </a>
+      <div class="navbar-actions">
+        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          350,987
+        </span>
+      </div>
+    </nav>
+
+    <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+    <div class="estudiar-layout">
+      <th:block th:replace="~{fragments/sidebar-unidades :: sidebar-unidades}"/>
+
+      <main class="unidad-content" id="main-content" role="main">
+        <header class="unidad-detail-header">
+          <div class="unidad-detail-main">
+            <h1 class="unidad-detail-title">Unidad 1: Los Pueblos Originarios y la Conquista</h1>
+            <p class="unidad-detail-subtitle">Culturas Prehispánicas (Muiscas, Tayronas, Quimbayas)</p>
+          </div>
+          <div class="unidad-detail-progress">
+            <span>COMPLETASTE:</span>
+            <span class="unidad-completed-value">4/4</span>
+          </div>
+        </header>
+
+        <section class="unidad-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title" class="visually-hidden">Resumen de la unidad</h2>
+          <p>Antes de la llegada de los españoles, el territorio colombiano estaba habitado por diversas y avanzadas culturas. La Confederación Muisca, en el altiplano cundiboyacense, era conocida por su orfebrería, su sistema de trueque y la leyenda de "El Dorado". Los Tayronas, en la Sierra Nevada de Santa Marta, fueron excelsos ingenieros, creadores de la ciudad perdida de "Teyuna" y sistemas de terrazas para cultivo. Los Quimbayas, en la región cafetera, son famosos mundialmente por su magistral y detallada orfebrería, considerada una de las mejores de América.</p>
+        </section>
+
+        <div class="unidad-actions">
+          <a th:href="@{/estudiar/cuestionario}" class="action-card" role="button" tabindex="0" aria-label="Cuestionario de práctica">
+            <div class="action-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+                <path d="M9 9h6M9 13h6"/>
+              </svg>
+            </div>
+            <h3 class="action-title">Cuestionario de práctica</h3>
+            <p class="action-desc">Pon a prueba tus conocimientos con preguntas de opción múltiple</p>
+          </a>
+
+          <a th:href="@{/estudiar/fichas}" class="action-card" role="button" tabindex="0" aria-label="Fichas de práctica">
+            <div class="action-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <line x1="6" y1="8" x2="18" y2="8"/>
+                <line x1="6" y1="12" x2="18" y2="12"/>
+                <line x1="6" y1="16" x2="12" y2="16"/>
+              </svg>
+            </div>
+            <h3 class="action-title">Fichas de práctica</h3>
+            <p class="action-desc">Repasa conceptos clave volteando fichas de memoria</p>
+          </a>
+        </div>
+
+        <div class="play-box" role="region" aria-label="Modo jugar">
+          <h2 class="play-box-title">PLAY</h2>
+          <div class="play-box-options">
+            <a th:href="@{/jugar/ia}" class="play-box-btn ia" role="button">IA</a>
+            <a th:href="@{/jugar/online}" class="play-box-btn online" role="button">Online</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

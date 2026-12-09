@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Fichas - Respuesta - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/estudiar.css}">
+</head>
+<body>
+  <div class="page">
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+        <span class="navbar-brand-text">WiseCuy</span>
+      </a>
+      <div class="navbar-actions">
+        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          350,987
+        </span>
+      </div>
+    </nav>
+
+    <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+    <div class="fichas-layout">
+      <th:block th:replace="~{fragments/sidebar-unidades :: sidebar-unidades}"/>
+
+      <main class="fichas-content" id="main-content" role="main">
+        <header class="fichas-header">
+          <div>
+            <h1 class="fichas-title">Fichas de práctica</h1>
+            <p class="fichas-unit">Unidad 1: Los Pueblos Originarios y la Conquista</p>
+          </div>
+          <div style="font-size: var(--fs-lg); color: var(--color-azul-icesi); font-weight: var(--font-weight-bold);">
+            Ficha 1 de 5
+          </div>
+        </header>
+
+        <div class="fichas-card-container">
+          <div class="flashcard flipped" role="region" aria-label="Ficha de práctica - Respuesta" tabindex="0">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <p class="flashcard-question">¿Qué pueblos originarios habitaban el territorio colombiano antes de la llegada de los españoles y cuáles fueron algunos de los principales conquistadores?</p>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <p class="flashcard-answer">Pueblos originarios: Muiscas, Quimbayas, Taironas, Zenúes, entre otros. Principales conquistadores: Gonzalo Jiménez de Quesada (región muisca), Sebastián de Belalcázar (Cali, Popayán), Nicolás de Federmán (oriente).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="fichas-nav" aria-label="Navegación de fichas">
+          <button class="btn btn-icon flashcard-arrow" type="button" aria-label="Ficha anterior" disabled>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <a th:href="@{/estudiar/fichas}" class="btn btn-secondary btn-lg fichas-btn" aria-label="Voltear ficha para ver pregunta">
+            Voltear
+          </a>
+          <button class="btn btn-icon flashcard-arrow" type="button" aria-label="Ficha siguiente">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </nav>
+
+        <div class="cuestionario-actions" style="margin-top: var(--space-4);">
+          <a th:href="@{/estudiar/cuestionario}" class="btn btn-primary btn-lg" aria-label="Ir a cuestionario">
+            Pregunta Siguiente
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

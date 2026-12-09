@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Jugar Online - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/jugar.css}">
+</head>
+<body>
+  <div class="page">
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+        <span class="navbar-brand-text">WiseCuy</span>
+      </a>
+      <div class="navbar-actions">
+        <a href="#canjear" class="btn btn-ghost" aria-label="Canjear a Puntos Colombia">
+          <span class="chip chip-accent" style="font-size: var(--fs-xs);">
+            <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" style="height: 14px; margin-right: var(--space-1);">
+            Canjear a:
+          </span>
+        </a>
+        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          350,987
+        </span>
+      </div>
+    </nav>
+
+    <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+    <div class="jugar-layout">
+      <!-- Sidebar Online -->
+      <aside class="sidebar jugar-sidebar" aria-label="Panel de juego Online">
+        <div class="jugar-sidebar-section">
+          <h3 class="jugar-sidebar-title">Ranking</h3>
+          <div class="online-ranking" aria-label="Ranking de jugadores">
+            <div class="ranking-item">
+              <span class="ranking-position gold">1</span>
+              <div class="ranking-info">
+                <span class="ranking-name">Juandb20</span>
+              </div>
+              <span class="ranking-score">3007</span>
+            </div>
+            <div class="ranking-item">
+              <span class="ranking-position silver">2</span>
+              <div class="ranking-info">
+                <span class="ranking-name">ElPabox</span>
+              </div>
+              <span class="ranking-score">3000</span>
+            </div>
+            <div class="ranking-item">
+              <span class="ranking-position bronze">3</span>
+              <div class="ranking-info">
+                <span class="ranking-name">Valiap</span>
+              </div>
+              <span class="ranking-score">2500</span>
+            </div>
+            <div class="ranking-item">
+              <span class="ranking-position">4</span>
+              <div class="ranking-info">
+                <span class="ranking-name">Manum</span>
+              </div>
+              <span class="ranking-score">2000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="jugar-sidebar-section">
+          <div class="enfrentamiento-box" aria-label="Próximo enfrentamiento departamental">
+            <p class="enfrentamiento-title">Próximo Enfrentamiento Departamental</p>
+            <div class="enfrentamiento-vs">
+              <div class="enfrentamiento-player">
+                <div class="enfrentamiento-avatar avatar-placeholder" aria-hidden="true">
+                  <span style="font-weight: var(--font-weight-bold);">EP</span>
+                </div>
+                <span class="enfrentamiento-name">elPabox</span>
+              </div>
+              <span style="font-weight: var(--font-weight-bold); color: var(--color-gris-1);">vs</span>
+              <div class="enfrentamiento-player">
+                <div class="enfrentamiento-avatar avatar-placeholder" aria-hidden="true">
+                  <span style="font-weight: var(--font-weight-bold);">JD</span>
+                </div>
+                <span class="enfrentamiento-name">Juandb20</span>
+              </div>
+            </div>
+            <p class="enfrentamiento-time">Hora: 14:20 Pm</p>
+          </div>
+        </div>
+
+        <div class="jugar-sidebar-section">
+          <a th:href="@{/tienda}" class="cuyshop-link" aria-label="Ir a CuyShop">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            CuyShop
+          </a>
+        </div>
+
+        <div class="jugar-sidebar-section">
+          <a href="#" class="canjear-box" id="canjear" aria-label="Canjear a Puntos Colombia">
+            <p class="canjear-label">Canjear a:</p>
+            <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" class="canjear-logo">
+          </a>
+        </div>
+      </aside>
+
+      <!-- Contenido Principal -->
+      <main class="jugar-content" id="main-content" role="main">
+        <header class="jugar-header">
+          <div>
+            <h1 class="jugar-title">Jugar Online</h1>
+            <p class="jugar-unit">Unidad 1: Los Pueblos Originarios y la Conquista</p>
+          </div>
+        </header>
+
+        <div class="jugar-main">
+          <section class="jugar-question-card" aria-labelledby="online-question">
+            <h2 id="online-question" class="jugar-question-text">El asesinato de este líder político en 1948 desencadenó el "Bogotazo", un estallido de violencia en la capital.</h2>
+          </section>
+
+          <section class="jugar-rival" aria-labelledby="online-rival-name">
+            <h3 id="online-rival-name" class="visually-hidden">Rival Online</h3>
+            <div class="jugar-rival-avatar avatar-placeholder" aria-hidden="true">
+              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <p class="jugar-rival-name">Juandb20</p>
+          </section>
+
+          <div class="jugar-options" role="radiogroup" aria-label="Opciones de respuesta">
+            <button type="button" class="jugar-option" role="radio" aria-checked="false" data-option="a">
+              <span class="jugar-option-letter">a</span>
+              <span>Rafael Uribe Uribe</span>
+            </button>
+            <button type="button" class="jugar-option" role="radio" aria-checked="false" data-option="b">
+              <span class="jugar-option-letter">b</span>
+              <span>Jorge Eliécer Gaitán</span>
+            </button>
+            <button type="button" class="jugar-option" role="radio" aria-checked="false" data-option="c">
+              <span class="jugar-option-letter">c</span>
+              <span>Laureano Gómez</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
