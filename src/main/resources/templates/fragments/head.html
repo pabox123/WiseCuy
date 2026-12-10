@@ -18,8 +18,11 @@
   <!-- Fragmento para CSS específico de pantalla -->
   <th:block th:replace="~{fragments/screen-css :: screen-css}"/>
 
-  <!-- Favicon placeholder -->
-  <link rel="icon" type="image/svg+xml" th:href="@{/img/cuy-placeholder.svg}">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" th:href="@{/img/wisecuy-favicon.png}">
+
+  <!-- JavaScript (ES Modules) -->
+  <script type="module" th:src="@{/js/main.js}"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
