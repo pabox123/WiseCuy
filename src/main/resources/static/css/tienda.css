@@ -1,4 +1,3 @@
-/* ==========================================================================
    WiseCuy - Tienda Screen Styles
    ========================================================================== */
 
@@ -34,7 +33,6 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* Medallas / Badges principales */
 .tienda-badges {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -101,7 +99,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Avatar Screen */
 .avatar-screen {
   background: var(--color-blanco);
   color: var(--color-texto);
@@ -142,7 +139,6 @@
   }
 }
 
-/* Lista de avatares (izquierda) */
 .avatar-list {
   display: flex;
   flex-direction: column;
@@ -242,7 +238,6 @@
   color: var(--color-verde-icesi);
 }
 
-/* Avatar detalle (derecha) */
 .avatar-detail {
   position: sticky;
   top: calc(var(--header-height) + var(--space-8));
@@ -300,7 +295,6 @@
   cursor: not-allowed;
 }
 
-/* Convertir Screen */
 .convertir-screen {
   background: var(--color-azul-icesi);
   color: var(--color-blanco);
@@ -447,7 +441,6 @@
   background: #d4db55;
 }
 
-/* Pago Screen */
 .pago-screen {
   background: var(--color-azul-icesi);
   color: var(--color-blanco);

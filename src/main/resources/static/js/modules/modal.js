@@ -1,4 +1,4 @@
-/**
+
  * WiseCuy - Modales accesibles
  * Reemplaza CSS :target por JS para mejor UX y accesibilidad
  */
@@ -30,7 +30,6 @@ function openModal(modalId) {
 
   announce(`Modal abierto: ${modalId}`, 'assertive');
 
-  // Focus primer elemento enfocable
   const firstFocusable = modal.querySelector(
     'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
   );
@@ -94,25 +93,20 @@ function handleKeydown(e) {
 }
 
 function init() {
-  // Triggers
   $$(SELECTORS.trigger).forEach(btn => {
     btn.addEventListener('click', handleTriggerClick);
   });
 
-  // Close buttons
   $$(SELECTORS.close).forEach(btn => {
     btn.addEventListener('click', handleCloseClick);
   });
 
-  // Overlays
   $$(SELECTORS.overlay).forEach(overlay => {
     overlay.addEventListener('click', handleOverlayClick);
   });
 
-  // ESC global
   document.addEventListener('keydown', handleKeydown);
 
-  // Migración desde :target (hash en URL)
   if (window.location.hash) {
     const hash = window.location.hash.slice(1);
     const modal = $(`[data-modal="${hash}"]`);
@@ -123,7 +117,6 @@ function init() {
   }
 }
 
-// API pública
 export const Modal = { open: openModal, close: closeModal, closeAll: () => [...openModals].forEach(closeModal) };
 
 onReady(init);

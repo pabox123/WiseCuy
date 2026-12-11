@@ -1,4 +1,3 @@
-/* ==========================================================================
    WiseCuy - Estudiar Screens Styles
    ========================================================================== */
 
@@ -8,7 +7,6 @@
   min-height: 100vh;
 }
 
-/* Sidebar Unidades */
 .unidades-sidebar {
   background: var(--color-blanco);
   border-right: var(--border-width) solid var(--color-borde);
@@ -116,7 +114,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Dashboard Content */
 .dashboard-content {
   padding: var(--space-8) var(--space-6);
   max-width: calc(100% - var(--sidebar-width));
@@ -181,7 +178,6 @@
   }
 }
 
-/* Actividad Reciente */
 .activity-section {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -234,7 +230,6 @@
   flex-shrink: 0;
 }
 
-/* Cuestionario de práctica (tarjeta) */
 .practice-card {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -308,7 +303,6 @@
   justify-content: center;
 }
 
-/* Unidad Detail */
 .unidad-content {
   padding: var(--space-8) var(--space-6);
   max-width: calc(100% - var(--sidebar-width));
@@ -417,7 +411,6 @@
   color: var(--color-gris-1);
 }
 
-/* PLAY Box en unidad */
 .play-box {
   background: linear-gradient(135deg, var(--color-morado-icesi), var(--color-azul-icesi));
   border-radius: var(--radius-xl);
@@ -468,7 +461,6 @@
   background: var(--color-verde-icesi);
 }
 
-/* Cuestionario */
 .cuestionario-layout {
   display: grid;
   grid-template-columns: var(--sidebar-width) 1fr;
@@ -561,7 +553,6 @@
   border: var(--border-width) solid var(--color-azul-icesi);
 }
 
-/* Estados de opción seleccionada */
 .cuestionario-option.selected {
   border-color: var(--color-azul-icesi);
   background: var(--color-azul-icesi-tint-05);
@@ -589,7 +580,6 @@
   border-color: var(--color-naranja-icesi);
 }
 
-/* Grilla de preguntas */
 .cuestionario-grid {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -623,7 +613,6 @@
   margin-top: var(--space-8);
 }
 
-/* Resultado (correcto/incorrecto) */
 .result-modal {
   position: fixed;
   inset: 0;
@@ -702,7 +691,6 @@
   flex-wrap: wrap;
 }
 
-/* Fichas */
 .fichas-layout {
   display: grid;
   grid-template-columns: var(--sidebar-width) 1fr;

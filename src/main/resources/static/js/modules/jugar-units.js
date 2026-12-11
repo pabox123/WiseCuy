@@ -1,4 +1,4 @@
-/**
+
  * WiseCuy - Selector de Unidad (Jugar IA/Online)
  * Botones UNIDAD 1-4 → cambian pregunta/contenido
  */
@@ -12,7 +12,6 @@ const SELECTORS = {
   options: '.jugar-option'
 };
 
-// Datos de preguntas por unidad (demo - en producción vendrían del backend)
 const UNIT_QUESTIONS = {
   1: {
     title: 'Unidad 1: Los Pueblos Originarios y la Conquista',
@@ -82,7 +81,6 @@ function init() {
 function bindEvents() {
   delegate(document, SELECTORS.unitBtn, 'click', handleUnitClick);
 
-  // Delegación para opciones de respuesta (feedback visual)
   delegate(document, SELECTORS.options, 'click', handleOptionClick);
 }
 
@@ -108,16 +106,13 @@ function handleOptionClick(e, btn) {
 
   const isCorrect = optionIndex === questionData.correct;
 
-  // Deshabilitar todas
   $$(SELECTORS.options).forEach(b => {
     b.disabled = true;
     removeClass(b, 'selected');
   });
 
-  // Feedback visual
   addClass(btn, isCorrect ? 'correct' : 'incorrect');
   if (!isCorrect) {
-    // Mostrar la correcta
     $$(SELECTORS.options)[questionData.correct]?.classList.add('correct');
   }
 
@@ -143,15 +138,12 @@ function loadQuestion(unit, qIndex) {
 
   const question = unitData.questions[qIndex];
 
-  // Actualizar título unidad
   const titleEl = $('.jugar-unit');
   if (titleEl) titleEl.textContent = unitData.title;
 
-  // Actualizar pregunta
   const questionEl = $(SELECTORS.questionCard);
   if (questionEl) questionEl.textContent = question.text;
 
-  // Actualizar opciones
   const optionBtns = $$(SELECTORS.options);
   question.options.forEach((optText, i) => {
     const btn = optionBtns[i];
@@ -164,7 +156,6 @@ function loadQuestion(unit, qIndex) {
     }
   });
 
-  // Ocultar botones extra
   optionBtns.forEach((btn, i) => {
     if (i >= question.options.length) btn.style.display = 'none';
     else btn.style.display = '';

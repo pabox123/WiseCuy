@@ -1,4 +1,3 @@
-/* ==========================================================================
    WiseCuy - Ranking Screen Styles
    ========================================================================== */
 
@@ -46,7 +45,6 @@
   }
 }
 
-/* Columna 1: Top 10 */
 .top10-section {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -118,7 +116,6 @@
   font-size: var(--fs-lg);
 }
 
-/* Columna 2: Podio */
 .podium-section {
   display: flex;
   flex-direction: column;
@@ -200,7 +197,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Chips del usuario */
 .user-chips {
   display: flex;
   flex-direction: column;
@@ -234,7 +230,6 @@
   color: var(--color-morado-icesi);
 }
 
-/* Columna 3: Grupos */
 .grupos-section {
   display: flex;
   flex-direction: column;
@@ -325,7 +320,6 @@
   background: var(--color-azul-icesi-tint-05);
 }
 
-/* Amigos conectados */
 .amigos-list {
   display: flex;
   flex-direction: column;

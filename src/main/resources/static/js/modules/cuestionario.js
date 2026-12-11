@@ -1,4 +1,4 @@
-/**
+
  * WiseCuy - Navegación Cuestionario
  * Grilla de preguntas, anterior/siguiente, selección de opción
  */
@@ -23,11 +23,9 @@ function init() {
   const container = $('.cuestionario-layout, .dashboard-content');
   if (!container) return;
 
-  // Detectar total de preguntas desde la grilla
   const gridBtns = $$(SELECTORS.gridBtn);
   totalQuestions = gridBtns.length || 8;
 
-  // Restaurar estado
   currentQuestion = getStorage(STORAGE_KEYS.CURRENT_QUESTION, 1);
   answeredQuestions = new Set(getStorage('wisecuy.answeredQuestions', []));
   currentUnit = getStorage(STORAGE_KEYS.CURRENT_UNIT, 1);
@@ -37,13 +35,10 @@ function init() {
 }
 
 function bindEvents() {
-  // Selección de opción
   delegate(document, SELECTORS.optionBtn, 'click', handleOptionSelect);
 
-  // Grilla de preguntas
   delegate(document, SELECTORS.gridBtn, 'click', handleGridClick);
 
-  // Botones navegación
   $(SELECTORS.nextBtn)?.addEventListener('click', goNext);
   $(SELECTORS.prevBtn)?.addEventListener('click', goPrev);
   $(SELECTORS.retryBtn)?.addEventListener('click', retryCurrent);
@@ -56,18 +51,15 @@ function handleOptionSelect(e, btn) {
   const questionNum = currentQuestion;
   const isCorrect = btn.classList.contains('correct') || btn.dataset.correct === 'true';
 
-  // Marcar como respondida
   answeredQuestions.add(questionNum);
   saveState();
 
-  // Feedback visual
   $$(SELECTORS.optionBtn).forEach(b => {
     b.disabled = true;
     removeClass(b, 'selected');
   });
   addClass(btn, isCorrect ? 'correct' : 'incorrect');
   if (!isCorrect) {
-    // Mostrar la correcta
     $$(SELECTORS.optionBtn).forEach(b => {
       if (b.dataset.correct === 'true' || b.classList.contains('correct')) {
         addClass(b, 'correct');
@@ -90,8 +82,6 @@ function goToQuestion(num) {
   currentQuestion = num;
   saveState();
   updateUI();
-  // En una SPA real, aquí harías fetch de la pregunta
-  // Para templates estáticos, recarga la página:
   window.location.href = `/estudiar/cuestionario?pregunta=${num}&unidad=${currentUnit}`;
 }
 
@@ -104,21 +94,17 @@ function goPrev() {
 }
 
 function retryCurrent() {
-  // Recargar pregunta actual para reintentar
   window.location.reload();
 }
 
 function updateUI() {
-  // Actualizar contador
   const counter = $(SELECTORS.questionCounter);
   if (counter) {
     counter.textContent = `Pregunta ${currentQuestion} de ${totalQuestions}`;
   }
 
-  // Actualizar botones grilla
   updateGridButtons();
 
-  // Actualizar progreso si existe
   const progress = $(SELECTORS.progressEl);
   if (progress) {
     progress.textContent = `${answeredQuestions.size}/${totalQuestions}`;
@@ -151,7 +137,6 @@ function saveState() {
   setStorage(STORAGE_KEYS.CURRENT_UNIT, currentUnit);
 }
 
-// API para uso externo
 export const Cuestionario = {
   goTo: goToQuestion,
   next: goNext,

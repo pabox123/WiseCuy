@@ -1,4 +1,3 @@
-/* ==========================================================================
    WiseCuy - Jugar Screens Styles (IA & Online)
    ========================================================================== */
 
@@ -39,7 +38,6 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* Sidebar Jugar */
 .jugar-sidebar {
   background: var(--color-blanco);
   border-right: var(--border-width) solid var(--color-borde);
@@ -89,7 +87,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Stats Box */
 .stats-box {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -125,7 +122,6 @@
   color: var(--color-morado-icesi);
 }
 
-/* Canjear a Puntos Colombia */
 .canjear-box {
   background: linear-gradient(135deg, var(--color-amarillo-icesi), #f0f45a);
   border-radius: var(--radius-xl);
@@ -147,7 +143,6 @@
   opacity: 0.9;
 }
 
-/* Terminar modo práctica */
 .finish-btn {
   width: 100%;
   justify-content: center;
@@ -161,7 +156,6 @@
   border-color: #d45a33;
 }
 
-/* Área central de juego */
 .jugar-main {
   display: flex;
   flex-direction: column;
@@ -251,7 +245,6 @@
   border: var(--border-width) solid var(--color-azul-icesi);
 }
 
-/* Estados */
 .jugar-option.selected {
   border-color: var(--color-azul-icesi);
   background: var(--color-azul-icesi-tint-05);
@@ -279,7 +272,6 @@
   border-color: var(--color-naranja-icesi);
 }
 
-/* Online Sidebar - Ranking */
 .online-ranking {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -341,7 +333,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Próximo enfrentamiento */
 .enfrentamiento-box {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -394,7 +385,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* CuyShop access */
 .cuyshop-link {
   display: flex;
   align-items: center;
@@ -415,7 +405,6 @@
   color: var(--color-blanco);
 }
 
-/* Modal resultado IA */
 .ia-result-content {
   max-width: 420px;
 }

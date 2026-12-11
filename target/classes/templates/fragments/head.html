@@ -6,22 +6,17 @@
   <meta name="description" content="WiseCuy - Plataforma de estudio para estudiantes de la Universidad Icesi">
   <title th:text="${pageTitle} + ' | WiseCuy'">WiseCuy</title>
 
-  <!-- Preconnect para Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- CSS: tokens -> base -> components -> screen-specific -->
   <link rel="stylesheet" th:href="@{/css/tokens.css}">
   <link rel="stylesheet" th:href="@{/css/base.css}">
   <link rel="stylesheet" th:href="@{/css/components.css}">
 
-  <!-- Fragmento para CSS específico de pantalla -->
   <th:block th:replace="~{fragments/screen-css :: screen-css}"/>
 
-  <!-- Favicon -->
   <link rel="icon" type="image/png" th:href="@{/img/wisecuy-favicon.png}">
 
-  <!-- JavaScript (ES Modules) -->
   <script type="module" th:src="@{/js/main.js}"></script>
 </head>
 <body>

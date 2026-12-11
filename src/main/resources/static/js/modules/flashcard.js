@@ -1,4 +1,4 @@
-/**
+
  * WiseCuy - Flashcard flip
  * Click en tarjeta → voltea, teclado accesible, persistencia
  */
@@ -19,13 +19,11 @@ function initCards() {
   const containers = $$(SELECTORS.container);
   containers.forEach((card, i) => {
     cards[i] = card;
-    // Hacer enfocable para teclado
     if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'region');
     card.setAttribute('aria-label', `Ficha ${i + 1} de ${containers.length}`);
   });
 
-  // Restaurar índice guardado
   currentIndex = getStorage(STORAGE_KEYS.CURRENT_FLASHCARD, 0);
   if (currentIndex >= cards.length) currentIndex = 0;
   showCard(currentIndex);
@@ -78,7 +76,6 @@ function goTo(index) {
   currentIndex = index;
   setStorage(STORAGE_KEYS.CURRENT_FLASHCARD, currentIndex);
   showCard(currentIndex);
-  // Resetear flip al cambiar de ficha
   cards.forEach(card => removeClass(card, 'flipped'));
 }
 
@@ -113,14 +110,12 @@ function handleNavClick(e) {
 }
 
 function init() {
-  if (!$('body').matches('.fichas-layout, .fichas-content')) return; // Solo en páginas de fichas
+  if (!$('body').matches('.fichas-layout, .fichas-content')) return; 
   initCards();
 
-  // Click en tarjeta para voltear
   document.addEventListener('click', handleCardClick);
   document.addEventListener('keydown', handleKeydown);
 
-  // Botones navegación
   $$(SELECTORS.prevBtn + ',' + SELECTORS.nextBtn + ',' + SELECTORS.flipBtn).forEach(btn => {
     btn.addEventListener('click', handleNavClick);
   });

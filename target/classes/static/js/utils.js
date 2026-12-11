@@ -1,4 +1,4 @@
-/**
+
  * WiseCuy - Utilidades compartidas
  * Funciones helper reutilizables entre módulos
  */

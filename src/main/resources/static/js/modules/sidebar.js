@@ -1,4 +1,4 @@
-/**
+
  * WiseCuy - Sidebar móvil
  * Toggle open/close con overlay, trap focus, persistencia
  */
@@ -83,39 +83,31 @@ function init() {
   const sidebar = $(SELECTORS.sidebar);
   if (!sidebar) return;
 
-  // Botones toggle (navbar hamburger, etc.)
   $$(SELECTORS.toggleBtn).forEach(btn => {
     btn.addEventListener('click', toggleSidebar);
   });
 
-  // Botón cerrar dentro del sidebar
   const closeBtn = $(SELECTORS.closeBtn, sidebar);
   closeBtn?.addEventListener('click', closeSidebar);
 
-  // Overlay click
   const overlay = createOverlay();
   overlay.addEventListener('click', handleOverlayClick);
 
-  // ESC key
   document.addEventListener('keydown', handleEscape);
 
-  // Responsive: cerrar al pasar a desktop
   onMediaChange('(max-width: 768px)', handleResize);
 
-  // Cerrar al navegar (click en links del sidebar)
   $$(SELECTORS.links, sidebar).forEach(link => {
     link.addEventListener('click', () => {
       if (matchesMedia('(max-width: 768px)')) closeSidebar();
     });
   });
 
-  // Restaurar estado guardado (solo mobile)
   if (matchesMedia('(max-width: 768px)') && getStorage(STORAGE_KEYS.SIDEBAR_OPEN)) {
     openSidebar();
   }
 }
 
-// Exportar para uso externo si necesita
 export const Sidebar = { open: openSidebar, close: closeSidebar, toggle: toggleSidebar, isOpen: () => isOpen };
 
 onReady(init);

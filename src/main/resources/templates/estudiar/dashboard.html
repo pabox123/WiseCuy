@@ -6,7 +6,6 @@
 </head>
 <body>
   <div class="page">
-    <!-- Navbar -->
     <nav class="navbar" role="navigation" aria-label="Navegación principal">
       <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
         <span class="navbar-brand-text">WiseCuy</span>
@@ -29,14 +28,11 @@
       </div>
     </nav>
 
-    <!-- Volver / Inicio -->
     <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
 
     <div class="estudiar-layout">
-      <!-- Sidebar Unidades -->
       <th:block th:replace="~{fragments/sidebar-unidades :: sidebar-unidades}"/>
 
-      <!-- Contenido Principal -->
       <main class="dashboard-content" id="main-content" role="main">
         <header class="dashboard-header">
           <h1 class="dashboard-title">Estudiar</h1>
@@ -50,7 +46,6 @@
         </header>
 
         <div class="dashboard-grid">
-          <!-- Columna izquierda: Actividad Reciente -->
           <section class="activity-section" aria-labelledby="activity-title">
             <h2 id="activity-title" class="activity-title">Actividad reciente</h2>
             <p class="subtitle" style="font-size: var(--fs-lg); margin-bottom: var(--space-4); color: var(--color-gris-1);">Temas estudiados previamente</p>
@@ -103,7 +98,6 @@
             </div>
           </section>
 
-          <!-- Columna derecha: Cuestionario de práctica -->
           <aside class="practice-card" aria-labelledby="practice-title">
             <header class="practice-header">
               <h2 id="practice-title" class="practice-title">Cuestionario de práctica</h2>

@@ -1,4 +1,4 @@
-/**
+
  * WiseCuy - Selector de Avatares (Tienda)
  * Click en lista → actualiza panel detalle, compra
  */
@@ -12,7 +12,6 @@ const SELECTORS = {
   thumb: '.avatar-thumb'
 };
 
-// Datos de avatares (en producción vendrían del backend)
 const AVATAR_DATA = {
   'cuy-salsero': { name: 'Cuy Salsero', price: 500, img: '/img/avatar-cuy-salsero.svg', owned: true },
   'rey-cuy': { name: 'Rey Cuy', price: 500, img: '/img/avatar-rey-cuy.svg', owned: false },
@@ -37,10 +36,8 @@ function init() {
 }
 
 function bindEvents() {
-  // Click en item de lista
   delegate(document, SELECTORS.listItem, 'click', handleListClick);
 
-  // Botón comprar
   const buyBtn = $(SELECTORS.buyBtn);
   buyBtn?.addEventListener('click', handleBuy);
 }
@@ -75,12 +72,7 @@ function handleBuy(e) {
     return;
   }
 
-  // Aquí iría la llamada al backend
-  // fetch('/api/tienda/comprar', { method: 'POST', body: JSON.stringify({ avatarId: selectedAvatarId }) })
-  //   .then(res => res.json())
-  //   .then(data => { if (data.success) { avatar.owned = true; updateBuyBtn(); announce('¡Compra exitosa!', 'assertive'); }});
 
-  // Simulación para demo
   avatar.owned = true;
   updateBuyBtn();
   announce(`¡Has comprado ${avatar.name} por ${avatar.price} CuyPoints!`, 'assertive');

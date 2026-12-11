@@ -1,4 +1,4 @@
-/**
+
  * WiseCuy - Convertir CuyPoints a Puntos Colombia
  * Atajos de cantidad, validación, envío
  */
@@ -12,13 +12,12 @@ const SELECTORS = {
   balance: '.convertir-balance-value'
 };
 
-let maxPoints = 350987; // Se actualiza desde el DOM
+let maxPoints = 350987; 
 
 function init() {
   const container = $('.convertir-screen, .convertir-main');
   if (!container) return;
 
-  // Leer saldo máximo del DOM
   const balanceEl = $(SELECTORS.balance);
   if (balanceEl) {
     maxPoints = parseInt(balanceEl.textContent.replace(/[.,]/g, ''), 10) || maxPoints;
@@ -34,10 +33,8 @@ function init() {
 }
 
 function bindEvents() {
-  // Atajos de cantidad
   delegate(document, SELECTORS.shortcuts, 'click', handleShortcut);
 
-  // Submit form
   const form = $(SELECTORS.form);
   form?.addEventListener('submit', handleSubmit);
 }
@@ -87,17 +84,11 @@ function handleSubmit(e) {
     return;
   }
 
-  // Aquí iría la llamada al backend
-  // fetch('/api/tienda/convertir', { method: 'POST', body: JSON.stringify({ cantidad: value }) })
-  //   .then(res => res.json())
-  //   .then(data => { if (data.success) { window.location.reload(); }});
 
   announce(`Convirtiendo ${value.toLocaleString()} CuyPoints a Puntos Colombia...`, 'assertive');
 
-  // Simulación para demo
   setTimeout(() => {
     announce('¡Conversión realizada con éxito!', 'assertive');
-    // window.location.reload();
   }, 1000);
 }
 

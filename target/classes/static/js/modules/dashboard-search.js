@@ -1,4 +1,4 @@
-/**
+
  * WiseCuy - Búsqueda en Dashboard (Actividad Reciente)
  * Filtro en tiempo real
  */
@@ -17,7 +17,6 @@ function init() {
   const input = $(SELECTORS.input);
   if (!input) return;
 
-  // Crear elemento "sin resultados" si no existe
   let noResultsEl = $(SELECTORS.noResults);
   if (!noResultsEl) {
     noResultsEl = document.createElement('div');
