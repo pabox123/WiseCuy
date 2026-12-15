@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Cuestionario Completado - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/estudiar.css}">
+</head>
+<body>
+  <div class="page">
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+        <span class="navbar-brand-text">WiseCuy</span>
+      </a>
+      <div class="navbar-actions">
+        <button class="btn btn-ghost btn-icon" data-sidebar-toggle aria-label="Abrir menú de unidades" aria-expanded="false" aria-controls="unidades-sidebar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          350,987
+        </span>
+      </div>
+    </nav>
+
+    <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+    <div class="cuestionario-layout">
+      <th:block th:replace="~{fragments/sidebar-unidades :: sidebar-unidades}"/>
+
+      <main class="cuestionario-content" id="main-content" role="main">
+        <header class="cuestionario-header">
+          <div>
+            <h1 class="cuestionario-title">Cuestionario de práctica</h1>
+            <p class="cuestionario-unit">Unidad 1: Los Pueblos Originarios y la Conquista</p>
+          </div>
+          <div class="cuestionario-grid-label" style="font-size: var(--fs-lg); color: var(--color-verde-icesi); font-weight: var(--font-weight-bold);">
+            <strong>COMPLETASTE: UNIDAD 1</strong>
+          </div>
+        </header>
+
+        <section class="cuestionario-question" aria-labelledby="completion-title" style="text-align: center; background: linear-gradient(135deg, var(--color-verde-icesi-tint-05), var(--color-blanco)); border-color: var(--color-verde-icesi);">
+          <h2 id="completion-title" class="cuestionario-question-text" style="font-size: var(--fs-3xl); color: var(--color-verde-icesi); margin-bottom: var(--space-4);">
+            ¡Cuestionario Completado!
+          </h2>
+          <p style="font-size: var(--fs-xl); color: var(--color-texto); margin-bottom: var(--space-8);">Has respondido todas las preguntas de esta unidad.</p>
+
+          <div class="completion-stats" style="display: flex; justify-content: center; gap: var(--space-8); flex-wrap: wrap; margin-bottom: var(--space-8);">
+            <div class="stat-item" style="text-align: center;">
+              <span class="stat-value" style="font-size: var(--fs-4xl); font-weight: var(--font-weight-extrabold); color: var(--color-verde-icesi); display: block;">85%</span>
+              <span class="stat-label" style="font-size: var(--fs-base); color: var(--color-gris-1); text-transform: uppercase; letter-spacing: 0.05em;">Precisión</span>
+            </div>
+            <div class="stat-item" style="text-align: center;">
+              <span class="stat-value" style="font-size: var(--fs-4xl); font-weight: var(--font-weight-extrabold); color: var(--color-azul-icesi); display: block;">68/80</span>
+              <span class="stat-label" style="font-size: var(--fs-base); color: var(--color-gris-1); text-transform: uppercase; letter-spacing: 0.05em;">Puntuación</span>
+            </div>
+            <div class="stat-item" style="text-align: center;">
+              <span class="stat-value" style="font-size: var(--fs-4xl); font-weight: var(--font-weight-extrabold); color: var(--color-morado-icesi); display: block;">+1,250</span>
+              <span class="stat-label" style="font-size: var(--fs-base); color: var(--color-gris-1); text-transform: uppercase; letter-spacing: 0.05em;">CuyPoints</span>
+            </div>
+          </div>
+
+          <div class="completion-breakdown" style="background: var(--color-blanco); border-radius: var(--radius-xl); padding: var(--space-6); border: var(--border-width) solid var(--color-borde); max-width: 400px; margin: 0 auto;">
+            <h3 style="font-size: var(--fs-lg); font-weight: var(--font-weight-bold); color: var(--color-azul-icesi); margin-bottom: var(--space-4); text-align: left;">Desglose</h3>
+            <div style="display: flex; justify-content: space-between; padding: var(--space-2) 0; border-bottom: var(--border-width) solid var(--color-borde);">
+              <span style="color: var(--color-texto);">Respuestas correctas</span>
+              <span style="font-weight: var(--font-weight-bold); color: var(--color-verde-icesi);">17 / 20</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: var(--space-2) 0; border-bottom: var(--border-width) solid var(--color-borde);">
+              <span style="color: var(--color-texto);">Respuestas incorrectas</span>
+              <span style="font-weight: var(--font-weight-bold); color: var(--color-naranja-icesi);">3 / 20</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: var(--space-2) 0;">
+              <span style="color: var(--color-texto);">Tiempo total</span>
+              <span style="font-weight: var(--font-weight-bold); color: var(--color-azul-icesi);">4 min 32 seg</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="cuestionario-actions" style="display: flex; flex-direction: column; gap: var(--space-4); width: 100%; max-width: 400px; margin: 0 auto;">
+          <a th:href="@{/estudiar/unidad}" class="btn btn-primary btn-lg" style="justify-content: center;" aria-label="Ver resumen de la unidad">
+            Ver Resumen de Unidad
+          </a>
+          <a th:href="@{/estudiar/fichas}" class="btn btn-secondary btn-lg" style="justify-content: center;" aria-label="Continuar con fichas">
+            Continuar con Fichas
+          </a>
+          <a th:href="@{/jugar/ia}" class="btn btn-accent btn-lg" style="justify-content: center;" aria-label="Jugar contra IA">
+            Jugar contra IA
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Fichas Completadas - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/estudiar.css}">
+</head>
+<body>
+  <div class="page">
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+        <span class="navbar-brand-text">WiseCuy</span>
+      </a>
+      <div class="navbar-actions">
+        <button class="btn btn-ghost btn-icon" data-sidebar-toggle aria-label="Abrir menú de unidades" aria-expanded="false" aria-controls="unidades-sidebar">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          350,987
+        </span>
+      </div>
+    </nav>
+
+    <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+    <div class="fichas-layout">
+      <th:block th:replace="~{fragments/sidebar-unidades :: sidebar-unidades}"/>
+
+      <main class="fichas-content" id="main-content" role="main">
+        <header class="fichas-header">
+          <div>
+            <h1 class="fichas-title">Fichas de práctica</h1>
+            <p class="fichas-unit">Unidad 1: Los Pueblos Originarios y la Conquista</p>
+          </div>
+          <div style="font-size: var(--fs-lg); color: var(--color-verde-icesi); font-weight: var(--font-weight-bold);">
+            COMPLETASTE: UNIDAD 1
+          </div>
+        </header>
+
+        <div class="fichas-card-container">
+          <div class="flashcard" role="region" aria-label="Ficha completada" tabindex="0" style="background: linear-gradient(135deg, var(--color-verde-icesi-tint-05), var(--color-blanco)); border-color: var(--color-verde-icesi); box-shadow: var(--shadow-lg);">
+            <div class="flashcard-inner" style="transform: none;">
+              <div class="flashcard-face flashcard-front" style="background: transparent; border: none; box-shadow: none;">
+                <div style="text-align: center; padding: var(--space-8);">
+                  <div class="result-icon success" style="width: 100px; height: 100px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-6); font-size: var(--fs-4xl); background: rgba(76, 185, 121, 0.1); color: var(--color-verde-icesi); border: var(--border-width) solid var(--color-verde-icesi);">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                      <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                  </div>
+                  <h2 style="font-size: var(--fs-3xl); font-weight: var(--font-weight-extrabold); color: var(--color-verde-icesi); margin-bottom: var(--space-2);">¡Fichas Completadas!</h2>
+                  <p style="font-size: var(--fs-xl); color: var(--color-texto); margin-bottom: var(--space-8);">Has repasado todas las fichas de esta unidad.</p>
+
+                  <div class="completion-stats" style="display: flex; justify-content: center; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-8);">
+                    <div class="stat-item" style="text-align: center;">
+                      <span class="stat-value" style="font-size: var(--fs-3xl); font-weight: var(--font-weight-extrabold); color: var(--color-azul-icesi); display: block;">5 / 5</span>
+                      <span class="stat-label" style="font-size: var(--fs-sm); color: var(--color-gris-1); text-transform: uppercase; letter-spacing: 0.05em;">Fichas vistas</span>
+                    </div>
+                    <div class="stat-item" style="text-align: center;">
+                      <span class="stat-value" style="font-size: var(--fs-3xl); font-weight: var(--font-weight-extrabold); color: var(--color-morado-icesi); display: block;">+850</span>
+                      <span class="stat-label" style="font-size: var(--fs-sm); color: var(--color-gris-1); text-transform: uppercase; letter-spacing: 0.05em;">CuyPoints</span>
+                    </div>
+                    <div class="stat-item" style="text-align: center;">
+                      <span class="stat-value" style="font-size: var(--fs-3xl); font-weight: var(--font-weight-extrabold); color: var(--color-verde-icesi); display: block;">3 min</span>
+                      <span class="stat-label" style="font-size: var(--fs-sm); color: var(--color-gris-1); text-transform: uppercase; letter-spacing: 0.05em;">Tiempo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flashcard-face flashcard-back" style="transform: none; background: transparent; border: none;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="fichas-nav" aria-label="Navegación de fichas" style="justify-content: center; margin-bottom: var(--space-8);">
+          <div style="display: flex; gap: var(--space-4); flex-wrap: wrap; justify-content: center;">
+            <span class="chip chip-success" style="font-size: var(--fs-base);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Todas las fichas dominadas
+            </span>
+          </div>
+        </nav>
+
+        <div class="cuestionario-actions" style="display: flex; flex-direction: column; gap: var(--space-4); width: 100%; max-width: 400px; margin: 0 auto;">
+          <a th:href="@{/estudiar/unidad}" class="btn btn-primary btn-lg" style="justify-content: center;" aria-label="Ver resumen de la unidad">
+            Ver Resumen de Unidad
+          </a>
+          <a th:href="@{/estudiar/cuestionario}" class="btn btn-secondary btn-lg" style="justify-content: center;" aria-label="Continuar con cuestionario">
+            Continuar con Cuestionario
+          </a>
+          <a th:href="@{/jugar/ia}" class="btn btn-accent btn-lg" style="justify-content: center;" aria-label="Jugar contra IA">
+            Jugar contra IA
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -46,6 +46,16 @@ public class PageController {
         return "estudiar/fichas-respuesta";
     }
 
+    @GetMapping("/estudiar/cuestionario/completado")
+    public String estudiarCuestionarioCompletado() {
+        return "estudiar/cuestionario-completado";
+    }
+
+    @GetMapping("/estudiar/fichas/completado")
+    public String estudiarFichasCompletado() {
+        return "estudiar/fichas-completado";
+    }
+
     @GetMapping("/jugar/ia")
     public String jugarIA() {
         return "jugar/ia";
@@ -64,6 +74,16 @@ public class PageController {
     @GetMapping("/jugar/online")
     public String jugarOnline() {
         return "jugar/online";
+    }
+
+    @GetMapping("/jugar/partida-terminada")
+    public String jugarPartidaTerminada() {
+        return "jugar/partida-terminada";
+    }
+
+    @GetMapping("/jugar/esperando-rival")
+    public String jugarEsperandoRival() {
+        return "jugar/esperando-rival";
     }
 
     @GetMapping("/ranking")

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head}">
+  <title>Esperando Rival - WiseCuy</title>
+  <link rel="stylesheet" th:href="@{/css/jugar.css}">
+</head>
+<body>
+  <div class="page">
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+        <span class="navbar-brand-text">WiseCuy</span>
+      </a>
+      <div class="navbar-actions">
+        <button class="btn btn-ghost btn-icon" data-sidebar-toggle aria-label="Abrir panel de juego" aria-expanded="false" aria-controls="jugar-sidebar-online">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <a href="#canjear" class="btn btn-ghost" aria-label="Canjear a Puntos Colombia">
+          <span class="chip chip-accent" style="font-size: var(--fs-xs);">
+            <img th:src="@{/img/logo.png}" alt="Puntos Colombia" style="height: 14px; margin-right: var(--space-1);">
+            Canjear a:
+          </span>
+        </a>
+        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          350,987
+        </span>
+      </div>
+    </nav>
+
+    <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
+
+    <div class="jugar-layout">
+      <aside class="sidebar jugar-sidebar" id="jugar-sidebar-online" aria-label="Panel de juego Online">
+        <div class="jugar-sidebar-section">
+          <h3 class="jugar-sidebar-title">Ranking</h3>
+          <button class="btn btn-ghost btn-icon" data-sidebar-close aria-label="Cerrar panel de juego" aria-expanded="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <div class="online-ranking" aria-label="Ranking de jugadores">
+            <div class="ranking-item">
+              <span class="ranking-position gold">1</span>
+              <div class="ranking-info">
+                <span class="ranking-name">Juandb20</span>
+              </div>
+              <span class="ranking-score">3007</span>
+            </div>
+            <div class="ranking-item">
+              <span class="ranking-position silver">2</span>
+              <div class="ranking-info">
+                <span class="ranking-name">ElPabox</span>
+              </div>
+              <span class="ranking-score">3000</span>
+            </div>
+            <div class="ranking-item">
+              <span class="ranking-position bronze">3</span>
+              <div class="ranking-info">
+                <span class="ranking-name">Valiap</span>
+              </div>
+              <span class="ranking-score">2500</span>
+            </div>
+            <div class="ranking-item">
+              <span class="ranking-position">4</span>
+              <div class="ranking-info">
+                <span class="ranking-name">Manum</span>
+              </div>
+              <span class="ranking-score">2000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="jugar-sidebar-section">
+          <div class="enfrentamiento-box" aria-label="Próximo enfrentamiento departamental">
+            <p class="enfrentamiento-title">Próximo Enfrentamiento Departamental</p>
+            <div class="enfrentamiento-vs">
+              <div class="enfrentamiento-player">
+                <div class="enfrentamiento-avatar avatar-placeholder" aria-hidden="true">
+                  <span style="font-weight: var(--font-weight-bold);">EP</span>
+                </div>
+                <span class="enfrentamiento-name">elPabox</span>
+              </div>
+              <span style="font-weight: var(--font-weight-bold); color: var(--color-gris-1);">vs</span>
+              <div class="enfrentamiento-player">
+                <div class="enfrentamiento-avatar avatar-placeholder" aria-hidden="true">
+                  <span style="font-weight: var(--font-weight-bold);">??</span>
+                </div>
+                <span class="enfrentamiento-name">Rival por definir</span>
+              </div>
+            </div>
+            <p class="enfrentamiento-time">Hora: 14:20 Pm</p>
+          </div>
+        </div>
+
+        <div class="jugar-sidebar-section">
+          <a th:href="@{/tienda}" class="cuyshop-link" aria-label="Ir a CuyShop">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            CuyShop
+          </a>
+        </div>
+
+        <div class="jugar-sidebar-section">
+          <a href="#" class="canjear-box" id="canjear" aria-label="Canjear a Puntos Colombia">
+            <p class="canjear-label">Canjear a:</p>
+            <img th:src="@{/img/logo.png}" alt="Puntos Colombia" class="canjear-logo">
+          </a>
+        </div>
+      </aside>
+
+      <main class="jugar-content" id="main-content" role="main">
+        <header class="jugar-header">
+          <div>
+            <h1 class="jugar-title">Jugar Online</h1>
+            <p class="jugar-unit">Unidad 1: Los Pueblos Originarios y la Conquista</p>
+          </div>
+        </header>
+
+        <div class="jugar-main" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 50vh;">
+          <section class="jugar-question-card" aria-labelledby="waiting-title" style="background: linear-gradient(135deg, var(--color-azul-icesi-tint-05), var(--color-blanco)); border-color: var(--color-azul-icesi); max-width: 500px; text-align: center;">
+            <div class="waiting-animation" style="margin-bottom: var(--space-8);">
+              <div class="loading-ring" style="width: 120px; height: 120px; margin: 0 auto var(--space-6); position: relative;">
+                <svg width="120" height="120" viewBox="0 0 120 120" style="transform: rotate(-90deg);">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-borde)" stroke-width="8"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-azul-icesi)" stroke-width="8" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="0" style="animation: spin 1.5s linear infinite, dash 1.5s ease-in-out infinite;">
+                    <animate attributeName="stroke-dashoffset" values="0;314;0" dur="1.5s" repeatCount="indefinite"/>
+                    <animate attributeName="stroke-dasharray" values="100,314;314,0;314,0" dur="1.5s" repeatCount="indefinite"/>
+                  </circle>
+                </svg>
+                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+                  <div class="avatar-placeholder" style="width: 80px; height: 80px; border-radius: var(--radius-full); background: var(--color-blanco); border: var(--border-width) solid var(--color-azul-icesi); box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: center;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-azul-icesi)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2 id="waiting-title" class="jugar-question-text" style="font-size: var(--fs-3xl); color: var(--color-azul-icesi); margin-bottom: var(--space-3);">
+              Buscando Rival
+            </h2>
+            <p style="font-size: var(--fs-lg); color: var(--color-gris-1); margin-bottom: var(--space-8);">
+              Estamos buscando un oponente para tu partida.<br>Esto puede tardar unos segundos...
+            </p>
+
+            <div class="waiting-status" style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4); margin-bottom: var(--space-8);">
+              <div class="status-step" style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-6); background: var(--color-blanco); border: var(--border-width) solid var(--color-verde-icesi); border-radius: var(--radius-lg); color: var(--color-verde-icesi); font-weight: var(--font-weight-semibold);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Sala creada</span>
+              </div>
+              <div class="status-step" style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-6); background: var(--color-blanco); border: var(--border-width) solid var(--color-azul-icesi); border-radius: var(--radius-lg); color: var(--color-azul-icesi); font-weight: var(--font-weight-semibold); position: relative;">
+                <div class="pulse-dot" style="width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--color-azul-icesi); animation: pulse 1.5s ease-in-out infinite;"></div>
+                <span>Buscando rival compatible...</span>
+              </div>
+              <div class="status-step" style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-6); background: var(--color-fondo-recuadro); border: var(--border-width) solid var(--color-borde); border-radius: var(--radius-lg); color: var(--color-gris-1); opacity: 0.6;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.4;">
+                  <circle cx="12" cy="12" r="10"/>
+                </svg>
+                <span>Rival encontrado</span>
+              </div>
+              <div class="status-step" style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-6); background: var(--color-fondo-recuadro); border: var(--border-width) solid var(--color-borde); border-radius: var(--radius-lg); color: var(--color-gris-1); opacity: 0.6;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.4;">
+                  <circle cx="12" cy="12" r="10"/>
+                </svg>
+                <span>Cargando partida...</span>
+              </div>
+            </div>
+
+            <div class="waiting-info" style="background: var(--color-blanco); border-radius: var(--radius-xl); padding: var(--space-5); border: var(--border-width) solid var(--color-borde); max-width: 350px; margin: 0 auto;">
+              <h3 style="font-size: var(--fs-base); font-weight: var(--font-weight-bold); color: var(--color-azul-icesi); margin-bottom: var(--space-3);">Configuración de la partida</h3>
+              <div style="display: flex; justify-content: space-between; padding: var(--space-2) 0; border-bottom: var(--border-width) solid var(--color-borde); font-size: var(--fs-sm);">
+                <span style="color: var(--color-gris-1);">Modo</span>
+                <span style="font-weight: var(--font-weight-semibold); color: var(--color-texto);">Enfrentamiento Departamental</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--space-2) 0; border-bottom: var(--border-width) solid var(--color-borde); font-size: var(--fs-sm);">
+                <span style="color: var(--color-gris-1);">Unidad</span>
+                <span style="font-weight: var(--font-weight-semibold); color: var(--color-texto);">Unidad 1</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--space-2) 0; border-bottom: var(--border-width) solid var(--color-borde); font-size: var(--fs-sm);">
+                <span style="color: var(--color-gris-1);">Preguntas</span>
+                <span style="font-weight: var(--font-weight-semibold); color: var(--color-texto);">20</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--space-2) 0; font-size: var(--fs-sm);">
+                <span style="color: var(--color-gris-1);">Tiempo por pregunta</span>
+                <span style="font-weight: var(--font-weight-semibold); color: var(--color-texto);">30 seg</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div style="position: fixed; bottom: var(--space-6); left: 50%; transform: translateX(-50%); z-index: var(--z-dropdown);">
+          <a th:href="@{/jugar/online}" class="btn btn-error btn-lg" style="min-width: 280px; justify-content: center; box-shadow: var(--shadow-lg);" aria-label="Cancelar búsqueda">
+            Cancelar Búsqueda
+          </a>
+        </div>
+      </main>
+    </div>
+
+    <style>
+      @keyframes spin {
+        from { transform: rotate(-90deg); }
+        to { transform: rotate(270deg); }
+      }
+      @keyframes dash {
+        0% { stroke-dasharray: 1, 314; stroke-dashoffset: 0; }
+        50% { stroke-dasharray: 157, 157; stroke-dashoffset: -78; }
+        100% { stroke-dasharray: 314, 0; stroke-dashoffset: -314; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(1.2); }
+      }
+    </style>
+  </div>
+</body>
+</html>
