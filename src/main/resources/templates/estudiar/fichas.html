@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head th:replace="~{fragments/head :: head}">
-  <title>Fichas de práctica - WiseCuy</title>
-  <link rel="stylesheet" th:href="@{/css/estudiar.css}">
+<head th:replace="~{fragments/head :: head('Fichas de práctica', 'estudiar.css')}">
 </head>
 <body>
   <div class="page">
@@ -10,15 +8,7 @@
       <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
         <span class="navbar-brand-text">WiseCuy</span>
       </a>
-      <div class="navbar-actions">
-        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </svg>
-          350,987
-        </span>
-      </div>
+      <th:block th:replace="~{fragments/navbar :: points-actions}"></th:block>
     </nav>
 
     <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
@@ -32,13 +22,13 @@
             <h1 class="fichas-title">Fichas de práctica</h1>
             <p class="fichas-unit">Unidad 1: Los Pueblos Originarios y la Conquista</p>
           </div>
-          <div style="font-size: var(--fs-lg); color: var(--color-azul-icesi); font-weight: var(--font-weight-bold);">
+          <div data-flashcard-count aria-live="polite" aria-atomic="true" style="font-size: var(--fs-lg); color: var(--color-azul-icesi); font-weight: var(--font-weight-bold);">
             Ficha 1 de 5
           </div>
         </header>
 
         <div class="fichas-card-container">
-          <div class="flashcard" role="region" aria-label="Ficha de práctica" tabindex="0">
+          <div class="flashcard" role="button" aria-label="Voltear ficha para ver respuesta" tabindex="0">
             <div class="flashcard-inner">
               <div class="flashcard-face flashcard-front">
                 <p class="flashcard-question">¿Qué pueblos originarios habitaban el territorio colombiano antes de la llegada de los españoles y cuáles fueron algunos de los principales conquistadores?</p>
@@ -56,9 +46,9 @@
               <polyline points="15 18 9 12 15 6"/>
             </svg>
           </button>
-          <a th:href="@{/estudiar/fichas/respuesta}" class="btn btn-primary btn-lg fichas-btn" aria-label="Voltear ficha para ver respuesta">
+          <button type="button" class="btn btn-primary btn-lg fichas-btn" aria-label="Voltear ficha para ver respuesta">
             Voltear
-          </a>
+          </button>
           <button class="btn btn-icon flashcard-arrow" type="button" aria-label="Ficha siguiente">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="9 18 15 12 9 6"/>

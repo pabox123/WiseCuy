@@ -30,7 +30,7 @@
 
 .tienda-subtitle {
   font-size: var(--fs-lg);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--color-blanco);
   font-weight: var(--font-weight-medium);
 }
 
@@ -85,7 +85,7 @@
 
 .tienda-badge-desc {
   font-size: var(--fs-base);
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-blanco);
   margin-bottom: var(--space-6);
 }
 
@@ -355,7 +355,7 @@
 .convertir-balance-label {
   font-size: var(--fs-sm);
   font-weight: var(--font-weight-bold);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--color-blanco);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: var(--space-2);
@@ -432,6 +432,11 @@
   background: var(--color-amarillo-icesi);
   border-color: var(--color-amarillo-icesi);
   color: var(--color-azul-icesi);
+}
+
+.pago-option.selected {
+  border-color: var(--color-amarillo-icesi);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .convertir-submit {

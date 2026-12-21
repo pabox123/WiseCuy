@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head th:replace="~{fragments/head :: head}">
-  <title>Jugar Online - WiseCuy</title>
-  <link rel="stylesheet" th:href="@{/css/jugar.css}">
+<head th:replace="~{fragments/head :: head('Jugar Online', 'jugar.css')}">
 </head>
 <body>
   <div class="page">
@@ -10,21 +8,7 @@
       <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
         <span class="navbar-brand-text">WiseCuy</span>
       </a>
-      <div class="navbar-actions">
-        <a href="#canjear" class="btn btn-ghost" aria-label="Canjear a Puntos Colombia">
-          <span class="chip chip-accent" style="font-size: var(--fs-xs);">
-            <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" style="height: 14px; margin-right: var(--space-1);">
-            Canjear a:
-          </span>
-        </a>
-        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </svg>
-          350,987
-        </span>
-      </div>
+      <th:block th:replace="~{fragments/navbar :: redeem-actions}"></th:block>
     </nav>
 
     <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
@@ -108,7 +92,7 @@
       </aside>
 
       <!-- Contenido Principal -->
-      <main class="jugar-content" id="main-content" role="main">
+      <main class="jugar-content" id="main-content" role="main" hidden>
         <header class="jugar-header">
           <div>
             <h1 class="jugar-title">Jugar Online</h1>
@@ -149,7 +133,27 @@
             </button>
           </div>
         </div>
+        <section class="online-results" data-online-results hidden role="status" aria-live="polite" aria-atomic="true" aria-labelledby="online-result-title">
+          <div class="online-results-flag" aria-hidden="true">🏁</div>
+          <h2 id="online-result-title" tabindex="-1">Partida finalizada</h2>
+          <p class="online-results-score">Tu puntuación: <strong data-online-score>0 de 4</strong></p>
+          <p data-online-answers>Respondiste 0 de 4 preguntas.</p>
+          <section class="online-results-matchup" aria-labelledby="next-match-title">
+            <h3 id="next-match-title">Próximo Enfrentamiento Departamental</h3>
+            <p><strong>elPabox</strong> vs <strong>Juandb20</strong></p>
+            <p>Hora: 14:20 p. m.</p>
+          </section>
+          <div class="ia-result-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-online-replay>Jugar de nuevo</button>
+            <a th:href="@{/}" class="btn btn-secondary btn-lg">Volver al inicio</a>
+          </div>
+        </section>
       </main>
+      <section class="online-waiting" data-online-waiting role="status" aria-live="polite">
+        <div class="loading-indicator" aria-hidden="true"></div>
+        <h2>Buscando rival</h2>
+        <p>Preparando una partida de demostración. La conexión multijugador aún no está disponible.</p>
+      </section>
     </div>
   </div>
 </body>

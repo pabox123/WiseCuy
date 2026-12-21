@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head>
+<head th:fragment="head(pageTitle, screenCss)">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="WiseCuy - Plataforma de estudio para estudiantes de la Universidad Icesi">
@@ -15,11 +15,10 @@
   <link rel="stylesheet" th:href="@{/css/base.css}">
   <link rel="stylesheet" th:href="@{/css/components.css}">
 
-  <!-- Fragmento para CSS específico de pantalla -->
-  <th:block th:replace="~{fragments/screen-css :: screen-css}"/>
+  <link rel="stylesheet" th:href="@{/css/{file}(file=${screenCss})}">
 
   <!-- Favicon placeholder -->
   <link rel="icon" type="image/svg+xml" th:href="@{/img/cuy-placeholder.svg}">
+  <script defer th:src="@{/js/app.js}"></script>
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+</html>

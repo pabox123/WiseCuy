@@ -1,23 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head th:replace="~{fragments/head :: head}">
-  <title>Método de Pago - WiseCuy</title>
-  <link rel="stylesheet" th:href="@{/css/tienda.css}">
+<head th:replace="~{fragments/head :: head('Método de pago', 'tienda.css')}">
 </head>
 <body class="pago-screen">
   <nav class="navbar" role="navigation" aria-label="Navegación principal">
     <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
       <span class="navbar-brand-text">WiseCuy</span>
     </a>
-    <div class="navbar-actions">
-      <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 6v6l4 2"/>
-        </svg>
-        350,987
-      </span>
-    </div>
+    <th:block th:replace="~{fragments/navbar :: points-actions}"></th:block>
   </nav>
 
   <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>

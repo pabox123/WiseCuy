@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head th:replace="~{fragments/head :: head}">
-  <title>WiseCuy</title>
-  <link rel="stylesheet" th:href="@{/css/home.css}">
+<head th:replace="~{fragments/head :: head('Inicio', 'home.css')}">
 </head>
 <body class="home-screen">
   <!-- Navbar -->
@@ -10,6 +8,7 @@
     <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
       <span class="navbar-brand-text">WiseCuy</span>
     </a>
+    <th:block th:replace="~{fragments/navbar :: empty-actions}"/>
   </nav>
 
   <main class="home-main" id="main-content" role="main">

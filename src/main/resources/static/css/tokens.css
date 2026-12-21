@@ -116,8 +116,16 @@
 
 /* Focus visible para accesibilidad */
 :focus-visible {
-  outline: 3px solid var(--color-amarillo-icesi);
+  outline: 3px solid var(--color-azul-icesi);
   outline-offset: 2px;
+}
+
+.home-main :focus-visible,
+.home-footer :focus-visible,
+.tienda-main :focus-visible,
+.convertir-main :focus-visible,
+.pago-main :focus-visible {
+  outline-color: var(--color-amarillo-icesi);
 }
 
 /* Reducir movimiento */

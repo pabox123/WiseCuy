@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head th:replace="~{fragments/head :: head}">
-  <title>Incorrecto - WiseCuy</title>
-  <link rel="stylesheet" th:href="@{/css/estudiar.css}">
+<head th:replace="~{fragments/head :: head('Respuesta incorrecta', 'estudiar.css')}">
 </head>
 <body>
   <div class="page">
@@ -10,15 +8,7 @@
       <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
         <span class="navbar-brand-text">WiseCuy</span>
       </a>
-      <div class="navbar-actions">
-        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </svg>
-          350,987
-        </span>
-      </div>
+      <th:block th:replace="~{fragments/navbar :: points-actions}"></th:block>
     </nav>
 
     <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
@@ -41,15 +31,15 @@
           <h2 id="question-text" class="cuestionario-question-text">¿Qué cultura prehispánica colombiana es asociada con la leyenda de "El Dorado" debido a sus rituales con oro en la laguna de Guatavita?</h2>
 
           <div class="cuestionario-options" role="radiogroup" aria-label="Opciones de respuesta">
-            <button type="button" class="cuestionario-option" role="radio" aria-checked="false" disabled>
+            <button type="button" class="cuestionario-option incorrect" role="radio" aria-checked="true" disabled>
               <span class="cuestionario-option-letter">a</span>
               <span>Cultura Quimbaya</span>
             </button>
-            <button type="button" class="cuestionario-option incorrect" role="radio" aria-checked="true" disabled>
+            <button type="button" class="cuestionario-option correct" role="radio" aria-checked="false" disabled>
               <span class="cuestionario-option-letter">b</span>
               <span>Cultura Muisca</span>
             </button>
-            <button type="button" class="cuestionario-option correct" role="radio" aria-checked="false" disabled>
+            <button type="button" class="cuestionario-option" role="radio" aria-checked="false" disabled>
               <span class="cuestionario-option-letter">c</span>
               <span>Cultura Tairona</span>
             </button>

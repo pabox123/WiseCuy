@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head th:replace="~{fragments/head :: head}">
-  <title>Jugar IA - WiseCuy</title>
-  <link rel="stylesheet" th:href="@{/css/jugar.css}">
+<head th:replace="~{fragments/head :: head('Jugar contra IA', 'jugar.css')}">
 </head>
 <body>
   <div class="page">
@@ -10,21 +8,7 @@
       <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
         <span class="navbar-brand-text">WiseCuy</span>
       </a>
-      <div class="navbar-actions">
-        <a href="#canjear" class="btn btn-ghost" aria-label="Canjear a Puntos Colombia">
-          <span class="chip chip-accent" style="font-size: var(--fs-xs);">
-            <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" style="height: 14px; margin-right: var(--space-1);">
-            Canjear a:
-          </span>
-        </a>
-        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </svg>
-          350,987
-        </span>
-      </div>
+      <th:block th:replace="~{fragments/navbar :: redeem-actions}"></th:block>
     </nav>
 
     <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
@@ -74,7 +58,7 @@
       </aside>
 
       <!-- Contenido Principal -->
-      <main class="jugar-content" id="main-content" role="main">
+      <main class="jugar-content" id="main-content" role="main" data-game-mode="ia">
         <header class="jugar-header">
           <div>
             <h1 class="jugar-title">Jugar contra IA</h1>

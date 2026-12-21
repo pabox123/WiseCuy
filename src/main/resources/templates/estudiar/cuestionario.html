@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head th:replace="~{fragments/head :: head}">
-  <title>Cuestionario - WiseCuy</title>
-  <link rel="stylesheet" th:href="@{/css/estudiar.css}">
+<head th:replace="~{fragments/head :: head('Cuestionario', 'estudiar.css')}">
 </head>
 <body>
   <div class="page">
@@ -10,15 +8,7 @@
       <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
         <span class="navbar-brand-text">WiseCuy</span>
       </a>
-      <div class="navbar-actions">
-        <span class="chip chip-warning" aria-label="CuyPoints: 350,987">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </svg>
-          350,987
-        </span>
-      </div>
+      <th:block th:replace="~{fragments/navbar :: points-actions}"></th:block>
     </nav>
 
     <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
@@ -26,7 +16,7 @@
     <div class="cuestionario-layout">
       <th:block th:replace="~{fragments/sidebar-unidades :: sidebar-unidades}"/>
 
-      <main class="cuestionario-content" id="main-content" role="main">
+      <main class="cuestionario-content" id="main-content" role="main" data-quiz>
         <header class="cuestionario-header">
           <div>
             <h1 class="cuestionario-title">Cuestionario de práctica</h1>
@@ -71,7 +61,7 @@
         </section>
 
         <div class="cuestionario-actions">
-          <a th:href="@{/estudiar/cuestionario/correcto}" class="btn btn-primary btn-lg" aria-label="Ir a pregunta siguiente">
+          <a href="#" class="btn btn-primary btn-lg" data-quiz-next aria-label="Ir a pregunta siguiente">
             Pregunta Siguiente
           </a>
         </div>
