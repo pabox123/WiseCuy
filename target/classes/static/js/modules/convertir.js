@@ -1,7 +1,4 @@
 
- * WiseCuy - Convertir CuyPoints a Puntos Colombia
- * Atajos de cantidad, validación, envío
- */
 import { $, $$, onReady, delegate, addClass, removeClass, getData, announce, setAttr } from '../utils.js';
 
 const SELECTORS = {
