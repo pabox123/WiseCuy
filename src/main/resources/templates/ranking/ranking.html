@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
 <head th:replace="~{fragments/head :: head('Ranking', 'ranking.css')}">
 </head>
-<body class="ranking-screen">
+<body class="ranking-screen" data-api-page="ranking">
   <nav class="navbar" role="navigation" aria-label="Navegación principal">
     <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
       <span class="navbar-brand-text">WiseCuy</span>
@@ -80,25 +80,26 @@
 
       <section class="podium-section" aria-labelledby="podium-title">
         <div class="podium-card">
-          <h2 id="podium-title" class="podium-title">Mejores cuyes</h2>
+          <h2 id="podium-title" class="visually-hidden">Mejores cuyes</h2>
+          <img class="podium-banner" th:src="@{/img/MejoresCuyes.webp}" alt="">
           <div class="podium" role="list" aria-label="Podio de los 3 mejores">
             <div class="podium-place second" role="listitem">
               <div class="podium-avatar avatar-placeholder" aria-hidden="true">
-                <span style="font-size: var(--fs-3xl); font-weight: var(--font-weight-extrabold);">JP</span>
+                <img th:src="@{/img/cuyRey.webp}" alt="">
               </div>
               <p class="podium-name">Juandb20</p>
               <p class="podium-score">3007 pts</p>
             </div>
             <div class="podium-place first" role="listitem">
               <div class="podium-avatar avatar-placeholder" aria-hidden="true">
-                <span style="font-size: var(--fs-4xl); font-weight: var(--font-weight-extrabold);">EP</span>
+                <img th:src="@{/img/cuySalsero.webp}" alt="">
               </div>
               <p class="podium-name">ElPabox</p>
               <p class="podium-score">3000 pts</p>
             </div>
             <div class="podium-place third" role="listitem">
               <div class="podium-avatar avatar-placeholder" aria-hidden="true">
-                <span style="font-size: var(--fs-2xl); font-weight: var(--font-weight-extrabold);">VA</span>
+                <img th:src="@{/img/cuyCoquette.webp}" alt="">
               </div>
               <p class="podium-name">Valiap</p>
               <p class="podium-score">2500 pts</p>

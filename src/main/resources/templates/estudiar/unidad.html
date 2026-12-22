@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
 <head th:replace="~{fragments/head :: head('Unidad 1', 'estudiar.css')}">
 </head>
-<body>
+<body data-api-page="unidad">
   <div class="page">
     <nav class="navbar" role="navigation" aria-label="Navegación principal">
       <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
@@ -21,6 +21,8 @@
           <div class="unidad-detail-main">
             <h1 class="unidad-detail-title">Unidad 1: Los Pueblos Originarios y la Conquista</h1>
             <p class="unidad-detail-subtitle">Culturas Prehispánicas (Muiscas, Tayronas, Quimbayas)</p>
+            <label class="visually-hidden" for="unidad-tema">Tema de estudio</label>
+            <select id="unidad-tema" class="unidad-tema-select" data-topic-select aria-label="Tema de estudio"></select>
           </div>
           <div class="unidad-detail-progress">
             <span>COMPLETASTE:</span>
@@ -34,7 +36,7 @@
         </section>
 
         <div class="unidad-actions">
-          <a th:href="@{/estudiar/cuestionario}" class="action-card" role="button" tabindex="0" aria-label="Cuestionario de práctica">
+          <a th:href="@{/estudiar/cuestionario}" class="action-card" data-study-quiz role="button" tabindex="0" aria-label="Cuestionario de práctica">
             <div class="action-icon" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="3" width="20" height="14" rx="2"/>
@@ -46,7 +48,7 @@
             <p class="action-desc">Pon a prueba tus conocimientos con preguntas de opción múltiple</p>
           </a>
 
-          <a th:href="@{/estudiar/fichas}" class="action-card" role="button" tabindex="0" aria-label="Fichas de práctica">
+          <a th:href="@{/estudiar/fichas}" class="action-card" data-study-flashcards role="button" tabindex="0" aria-label="Fichas de práctica">
             <div class="action-icon" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2"/>

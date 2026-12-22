@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
 <head th:replace="~{fragments/head :: head(pageTitle='Jugar Online', screenCss='jugar.css')}">
 </head>
-<body>
+<body data-api-page="juego">
   <div class="page">
     <nav class="navbar" role="navigation" aria-label="Navegación principal">
       <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
@@ -17,58 +17,14 @@
 
       <aside class="sidebar jugar-sidebar" aria-label="Panel de juego Online">
         <div class="jugar-sidebar-section">
-          <h3 class="jugar-sidebar-title">Ranking</h3>
-          <div class="online-ranking" aria-label="Ranking de jugadores">
-            <div class="ranking-item">
-              <span class="ranking-position gold">1</span>
-              <div class="ranking-info">
-                <span class="ranking-name">Juandb20</span>
-              </div>
-              <span class="ranking-score">3007</span>
-            </div>
-            <div class="ranking-item">
-              <span class="ranking-position silver">2</span>
-              <div class="ranking-info">
-                <span class="ranking-name">ElPabox</span>
-              </div>
-              <span class="ranking-score">3000</span>
-            </div>
-            <div class="ranking-item">
-              <span class="ranking-position bronze">3</span>
-              <div class="ranking-info">
-                <span class="ranking-name">Valiap</span>
-              </div>
-              <span class="ranking-score">2500</span>
-            </div>
-            <div class="ranking-item">
-              <span class="ranking-position">4</span>
-              <div class="ranking-info">
-                <span class="ranking-name">Manum</span>
-              </div>
-              <span class="ranking-score">2000</span>
-            </div>
-          </div>
+          <h3 class="jugar-sidebar-title">Partida en línea</h3>
+          <p>El rival se asigna cuando otro estudiante entra a la cola.</p>
         </div>
 
         <div class="jugar-sidebar-section">
-          <div class="enfrentamiento-box" aria-label="Próximo enfrentamiento departamental">
+          <div class="enfrentamiento-box" aria-label="Próximos enfrentamientos">
             <p class="enfrentamiento-title">Próximo Enfrentamiento Departamental</p>
-            <div class="enfrentamiento-vs">
-              <div class="enfrentamiento-player">
-                <div class="enfrentamiento-avatar avatar-placeholder" aria-hidden="true">
-                  <span style="font-weight: var(--font-weight-bold);">EP</span>
-                </div>
-                <span class="enfrentamiento-name">elPabox</span>
-              </div>
-              <span style="font-weight: var(--font-weight-bold); color: var(--color-texto-secundario);">vs</span>
-              <div class="enfrentamiento-player">
-                <div class="enfrentamiento-avatar avatar-placeholder" aria-hidden="true">
-                  <span style="font-weight: var(--font-weight-bold);">JD</span>
-                </div>
-                <span class="enfrentamiento-name">Juandb20</span>
-              </div>
-            </div>
-            <p class="enfrentamiento-time">Hora: 14:20 Pm</p>
+            <p>Aún no hay enfrentamientos programados.</p>
           </div>
         </div>
 
@@ -84,9 +40,9 @@
         </div>
 
         <div class="jugar-sidebar-section">
-          <a href="#" class="canjear-box" id="canjear" aria-label="Canjear a Puntos Colombia">
+          <a th:href="@{/tienda/convertir}" class="canjear-box" data-student-feature hidden aria-label="Canjear a Puntos Colombia">
             <p class="canjear-label">Canjear a:</p>
-            <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" class="canjear-logo">
+            <img th:src="@{/img/LogoPuntosColombia.webp}" alt="Puntos Colombia" class="canjear-logo">
           </a>
         </div>
       </aside>
@@ -107,14 +63,9 @@
           <section class="jugar-rival" aria-labelledby="online-rival-name">
             <h3 id="online-rival-name" class="visually-hidden">Rival Online</h3>
             <div class="jugar-rival-avatar avatar-placeholder" aria-hidden="true">
-              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
+              <img th:src="@{/img/cuyCoquette.webp}" alt="">
             </div>
-            <p class="jugar-rival-name">Juandb20</p>
+            <p class="jugar-rival-name">Rival asignado al encontrar partida</p>
           </section>
 
           <div class="jugar-options" role="radiogroup" aria-label="Opciones de respuesta">
@@ -139,8 +90,7 @@
           <p data-online-answers>Respondiste 0 de 4 preguntas.</p>
           <section class="online-results-matchup" aria-labelledby="next-match-title">
             <h3 id="next-match-title">Próximo Enfrentamiento Departamental</h3>
-            <p><strong>elPabox</strong> vs <strong>Juandb20</strong></p>
-            <p>Hora: 14:20 p. m.</p>
+            <p>Aún no hay enfrentamientos programados.</p>
           </section>
           <div class="ia-result-actions">
             <button type="button" class="btn btn-primary btn-lg" data-online-replay>Jugar de nuevo</button>
@@ -151,7 +101,7 @@
       <section class="online-waiting" data-online-waiting role="status" aria-live="polite">
         <div class="loading-indicator" aria-hidden="true"></div>
         <h2>Buscando rival</h2>
-        <p>Preparando una partida de demostración. La conexión multijugador aún no está disponible.</p>
+        <p>Esperando a otro estudiante para asignar un rival.</p>
       </section>
     </div>
   </div>

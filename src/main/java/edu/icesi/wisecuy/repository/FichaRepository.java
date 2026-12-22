@@ -5,5 +5,5 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface FichaRepository extends JpaRepository<Ficha, Long> {
-    List<Ficha> findByTemaId(Long temaId);
+    List<Ficha> findByTemaIdOrderByIdAsc(Long temaId);
 }

@@ -41,14 +41,14 @@ public class EstudiarService {
 
     public List<PreguntaDto> preguntas(Long temaId) {
         if (!temas.existsById(temaId)) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Tema no encontrado");
-        return preguntas.findByTemaId(temaId).stream().map(p ->
+        return preguntas.findByTemaIdOrderByIdAsc(temaId).stream().map(p ->
                 new PreguntaDto(p.getId(), p.getEnunciado(), opciones.findByPreguntaId(p.getId()).stream()
                         .map(o -> new OpcionDto(o.getId(), o.getTexto())).toList())).toList();
     }
 
     public List<FichaDto> fichas(Long temaId) {
         if (!temas.existsById(temaId)) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Tema no encontrado");
-        return fichas.findByTemaId(temaId).stream()
+        return fichas.findByTemaIdOrderByIdAsc(temaId).stream()
                 .map(f -> new FichaDto(f.getId(), f.getFrente(), f.getReverso())).toList();
     }
 
@@ -67,7 +67,7 @@ public class EstudiarService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tema no encontrado"));
         ProgresoEstudio progreso = progresos.findByUserUsernameAndTemaId(username, temaId)
                 .orElseGet(() -> new ProgresoEstudio(user, tema, porcentaje));
-        progreso.setPorcentaje(porcentaje);
+        progreso.setPorcentaje(Math.max(progreso.getPorcentaje(), porcentaje));
         return progresoDto(progresos.save(progreso));
     }
 

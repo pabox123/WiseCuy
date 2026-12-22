@@ -4,7 +4,10 @@ import edu.icesi.wisecuy.dto.AnswerResultDto;
 import edu.icesi.wisecuy.dto.MatchmakingDto;
 import edu.icesi.wisecuy.model.*;
 import edu.icesi.wisecuy.repository.*;
+import java.time.Duration;
+import org.springframework.data.redis.core.ListOperations;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,6 +17,10 @@ import org.springframework.web.server.ResponseStatusException;
 public class JugarService {
     private static final long CORRECT_ANSWER_POINTS = 10;
     private static final String QUEUE = "wisecuy:matchmaking:queue";
+    private static final String QUEUED = "wisecuy:matchmaking:queued:";
+    private static final String MATCH = "wisecuy:matchmaking:match:";
+    private static final Duration QUEUE_TTL = Duration.ofMinutes(10);
+    private static final Duration MATCH_TTL = Duration.ofMinutes(5);
     private final OpcionRepository opciones;
     private final PreguntaRepository preguntas;
     private final UserRepository users;
@@ -47,11 +54,41 @@ public class JugarService {
     }
 
     public MatchmakingDto buscarPartida(String username) {
-        String opponent = redis.opsForList().leftPop(QUEUE);
-        if (opponent != null && !opponent.equals(username)) {
+        ListOperations<String, String> queue = redis.opsForList();
+        ValueOperations<String, String> values = redis.opsForValue();
+        String matchKey = MATCH + username;
+        String opponent = values.get(matchKey);
+        if (opponent != null) {
+            redis.delete(matchKey);
             return new MatchmakingDto("MATCHED", opponent);
         }
-        redis.opsForList().rightPush(QUEUE, username);
-        return new MatchmakingDto("WAITING", null);
+
+        String queuedKey = QUEUED + username;
+        Boolean added = values.setIfAbsent(queuedKey, "1", QUEUE_TTL);
+        if (Boolean.FALSE.equals(added)) {
+            opponent = values.get(matchKey);
+            if (opponent != null) {
+                redis.delete(matchKey);
+                return new MatchmakingDto("MATCHED", opponent);
+            }
+            return new MatchmakingDto("WAITING", null);
+        }
+
+        do {
+            opponent = queue.leftPop(QUEUE);
+        } while (opponent != null && (opponent.equals(username) ||
+                !"1".equals(values.get(QUEUED + opponent))));
+
+        if (opponent == null) {
+            queue.rightPush(QUEUE, username);
+            return new MatchmakingDto("WAITING", null);
+        }
+
+        values.set(MATCH + username, opponent, MATCH_TTL);
+        values.set(MATCH + opponent, username, MATCH_TTL);
+        redis.delete(queuedKey);
+        redis.delete(QUEUED + opponent);
+        redis.delete(MATCH + username);
+        return new MatchmakingDto("MATCHED", opponent);
     }
 }

@@ -11,6 +11,11 @@ public class PageController {
         return "home";
     }
 
+    @GetMapping("/admin")
+    public String admin() {
+        return "admin";
+    }
+
     @GetMapping("/estudiar")
     public String estudiarDashboard() {
         return "estudiar/dashboard";

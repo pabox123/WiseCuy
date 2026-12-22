@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
 <head th:replace="~{fragments/head :: head('Tienda', 'tienda.css')}">
 </head>
-<body class="tienda-screen">
+<body class="tienda-screen" data-api-page="tienda">
   <nav class="navbar" role="navigation" aria-label="Navegación principal">
     <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
       <span class="navbar-brand-text">WiseCuy</span>
@@ -36,7 +36,7 @@
 
       <a th:href="@{/tienda/convertir}" class="tienda-badge" role="listitem" aria-label="Convertir a Puntos Colombia">
         <div class="tienda-badge-icon" aria-hidden="true">
-          <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" style="height: 40px;">
+          <img th:src="@{/img/LogoPuntosColombia.webp}" alt="Puntos Colombia" class="tienda-puntos-logo">
         </div>
         <h2 class="tienda-badge-title">Puntos Colombia</h2>
         <p class="tienda-badge-desc">Convierte tus CuyPoints a Puntos Colombia</p>

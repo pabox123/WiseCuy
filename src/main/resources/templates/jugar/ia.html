@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
 <head th:replace="~{fragments/head :: head('Jugar contra IA', 'jugar.css')}">
 </head>
-<body>
+<body data-api-page="juego">
   <div class="page">
     <nav class="navbar" role="navigation" aria-label="Navegación principal">
       <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
@@ -30,23 +30,23 @@
           <div class="stats-box" aria-label="Estadísticas de juego">
             <div class="stats-item">
               <span class="stats-label">Puntuación</span>
-              <span class="stats-value purple">60</span>
+              <span class="stats-value purple" data-game-points>0</span>
             </div>
             <div class="stats-item">
               <span class="stats-label">Respuestas Correctas</span>
-              <span class="stats-value">15/20</span>
+              <span class="stats-value" data-game-correct>0/0</span>
             </div>
             <div class="stats-item">
               <span class="stats-label">Temas Débiles</span>
-              <span class="stats-value" style="color: var(--color-naranja-icesi); font-weight: var(--font-weight-semibold);">Tema A y Tema B</span>
+              <span class="stats-value" data-game-weak style="color: var(--color-naranja-icesi); font-weight: var(--font-weight-semibold);">Sin temas débiles aún</span>
             </div>
           </div>
         </div>
 
         <div class="jugar-sidebar-section">
-          <a href="#" class="canjear-box" id="canjear" aria-label="Canjear a Puntos Colombia">
+          <a th:href="@{/tienda/convertir}" class="canjear-box" data-student-feature hidden aria-label="Canjear a Puntos Colombia">
             <p class="canjear-label">Canjear a:</p>
-            <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" class="canjear-logo">
+            <img th:src="@{/img/LogoPuntosColombia.webp}" alt="Puntos Colombia" class="canjear-logo">
           </a>
         </div>
 
@@ -73,12 +73,7 @@
           <section class="jugar-rival" aria-labelledby="rival-name">
             <h3 id="rival-name" class="visually-hidden">Rival IA</h3>
             <div class="jugar-rival-avatar avatar-placeholder" aria-hidden="true">
-              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
-                <line x1="9" y1="9" x2="9.01" y2="9"/>
-                <line x1="15" y1="9" x2="15.01" y2="9"/>
-              </svg>
+              <img th:src="@{/img/CuyConPulgarArriba.webp}" alt="">
             </div>
             <p class="jugar-rival-name">CuyBot IA</p>
           </section>
@@ -106,8 +101,7 @@
           <p data-ia-correct>Respondiste 0 de 4 preguntas correctamente.</p>
           <section class="online-results-matchup" aria-labelledby="ia-next-match-title">
             <h3 id="ia-next-match-title">Próximo Enfrentamiento Departamental</h3>
-            <p><strong>elPabox</strong> vs <strong>Juandb20</strong></p>
-            <p>Hora: 14:20 p. m.</p>
+            <p>Aún no hay enfrentamientos programados.</p>
           </section>
           <div class="ia-result-actions">
             <button type="button" class="btn btn-primary btn-lg" data-ia-replay>Jugar de nuevo</button>

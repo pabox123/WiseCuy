@@ -376,6 +376,34 @@
 .unidad-detail-subtitle {
   font-size: var(--fs-lg);
   color: var(--color-texto-secundario);
+}
+
+.unidad-tema-select {
+  width: min(100%, 420px);
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-texto);
+  background: var(--color-blanco);
+  border: var(--border-width) solid var(--color-borde);
+  border-radius: var(--radius-md);
+}
+
+.api-feedback {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-texto);
+  background: var(--color-azul-icesi-tint-05);
+  border-radius: var(--radius-md);
+}
+
+.api-feedback.is-error {
+  color: #8a251c;
+  background: #fff0ed;
+}
+
+.activity-empty {
+  padding: var(--space-4);
+  color: var(--color-texto-secundario);
   font-weight: var(--font-weight-medium);
 }
 

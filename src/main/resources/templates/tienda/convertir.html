@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
 <head th:replace="~{fragments/head :: head('Convertir CuyPoints', 'tienda.css')}">
 </head>
-<body class="convertir-screen">
+<body class="convertir-screen" data-api-page="convertir">
   <nav class="navbar" role="navigation" aria-label="Navegación principal">
     <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
       <span class="navbar-brand-text">WiseCuy</span>
@@ -17,10 +17,12 @@
       <div class="convertir-logo">
         <span class="convertir-logo-text">WiseCuy</span>
         <span style="color: var(--color-amarillo-icesi); font-weight: var(--font-weight-extrabold);">+</span>
-        <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" class="convertir-logo-puntos">
+        <img th:src="@{/img/LogoPuntosColombia.webp}" alt="Puntos Colombia" class="convertir-logo-puntos">
       </div>
       <h1 class="convertir-title">Convierte tus CuyPoints a Puntos Colombia</h1>
     </header>
+
+    <img class="convertir-mascot" th:src="@{/img/CuyConPulgarArriba.webp}" alt="Cuy celebrando la conversión de puntos">
 
     <div class="convertir-balance" aria-label="Saldo actual de CuyPoints">
       <p class="convertir-balance-label">Tus CuyPoints</p>

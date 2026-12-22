@@ -3,10 +3,13 @@ package edu.icesi.wisecuy.api;
 import edu.icesi.wisecuy.dto.*;
 import edu.icesi.wisecuy.model.User;
 import edu.icesi.wisecuy.repository.UserRepository;
+import edu.icesi.wisecuy.service.UserRegistrationService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.*;
@@ -23,19 +26,22 @@ public class AuthController {
     private final SecurityContextRepository contextRepository;
     private final SessionAuthenticationStrategy sessionAuthenticationStrategy;
     private final UserRepository users;
+    private final UserRegistrationService registration;
 
     public AuthController(AuthenticationManager authenticationManager,
                           SecurityContextRepository contextRepository,
-                          SessionAuthenticationStrategy sessionAuthenticationStrategy, UserRepository users) {
+                          SessionAuthenticationStrategy sessionAuthenticationStrategy, UserRepository users,
+                          UserRegistrationService registration) {
         this.authenticationManager = authenticationManager; this.contextRepository = contextRepository;
         this.sessionAuthenticationStrategy = sessionAuthenticationStrategy; this.users = users;
+        this.registration = registration;
     }
 
     @GetMapping("/csrf")
     public CsrfDto csrf(CsrfToken token) { return new CsrfDto(token.getHeaderName(), token.getToken()); }
 
     @PostMapping("/login")
-    public UserDto login(@RequestBody LoginRequest request, HttpServletRequest servletRequest,
+    public UserDto login(@Valid @RequestBody LoginRequest request, HttpServletRequest servletRequest,
                          HttpServletResponse servletResponse) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.username(), request.password()));
@@ -45,6 +51,12 @@ public class AuthController {
         SecurityContextHolder.setContext(context);
         contextRepository.saveContext(context, servletRequest, servletResponse);
         return userDto(authentication.getName());
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<UserDto> register(@Valid @RequestBody RegistrationRequest request) {
+        User user = registration.register(request, edu.icesi.wisecuy.model.Role.ESTUDIANTE);
+        return ResponseEntity.status(HttpStatus.CREATED).body(userDto(user.getUsername()));
     }
 
     @PostMapping("/logout")

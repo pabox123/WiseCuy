@@ -40,7 +40,8 @@ class EstudiarServiceTest {
     void devuelveFichasDelTema() {
         Tema tema = new Tema("Lógica", 1, new Unidad("Fundamentos", "", 1));
         when(temas.existsById(8L)).thenReturn(true);
-        when(fichas.findByTemaId(8L)).thenReturn(List.of(new Ficha("Premisa", "Afirmación inicial", tema)));
+        when(fichas.findByTemaIdOrderByIdAsc(8L))
+                .thenReturn(List.of(new Ficha("Premisa", "Afirmación inicial", tema)));
 
         var result = service.fichas(8L);
 
@@ -63,6 +64,21 @@ class EstudiarServiceTest {
         assertThat(result.tema()).isEqualTo("Lógica");
         assertThat(result.porcentaje()).isEqualTo(75);
         verify(progresos).save(any(ProgresoEstudio.class));
+    }
+
+    @Test
+    void conservaElMejorProgresoRegistrado() {
+        User user = new User("cuy", "hash", "Cuy", Role.ESTUDIANTE);
+        Tema tema = new Tema("Lógica", 1, new Unidad("Fundamentos", "", 1));
+        ProgresoEstudio existing = new ProgresoEstudio(user, tema, 80);
+        when(users.findByUsername("cuy")).thenReturn(Optional.of(user));
+        when(temas.findById(8L)).thenReturn(Optional.of(tema));
+        when(progresos.findByUserUsernameAndTemaId("cuy", 8L)).thenReturn(Optional.of(existing));
+        when(progresos.save(existing)).thenReturn(existing);
+
+        var result = service.actualizarProgreso("cuy", 8L, 40);
+
+        assertThat(result.porcentaje()).isEqualTo(80);
     }
 
     @Test

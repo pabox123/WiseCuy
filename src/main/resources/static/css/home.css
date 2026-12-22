@@ -22,12 +22,12 @@
   margin-bottom: var(--space-10);
 }
 
-.home-logo-text {
-  font-size: clamp(3rem, 5vw, 5rem);
-  font-weight: var(--font-weight-extrabold);
-  color: var(--color-blanco);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+.home-logo-image {
+  width: min(320px, 75vw);
+  height: 150px;
+  object-fit: cover;
+  object-position: center;
+  margin: 0 auto;
 }
 
 .home-logo-sub {

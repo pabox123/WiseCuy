@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head('Administración', 'auth.css')}">
+</head>
+<body class="admin-screen" data-api-page="admin">
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
+      <span class="navbar-brand-text">WiseCuy</span>
+    </a>
+    <th:block th:replace="~{fragments/navbar :: session-actions}"></th:block>
+  </nav>
+
+  <main class="admin-main" id="main-content">
+    <header class="admin-header">
+      <div>
+        <h1>Administración</h1>
+        <p>Gestiona cuentas y entra a los módulos de WiseCuy.</p>
+      </div>
+      <nav class="admin-links" aria-label="Módulos de la aplicación">
+        <a th:href="@{/estudiar}">Estudiar</a>
+        <a th:href="@{/jugar/ia}">Jugar</a>
+        <a th:href="@{/ranking}">Ranking</a>
+        <a th:href="@{/tienda}">Tienda</a>
+      </nav>
+    </header>
+
+    <section class="admin-panel" aria-labelledby="admin-users-title">
+      <h2 id="admin-users-title">Cuentas registradas</h2>
+      <p class="admin-feedback" data-admin-status role="status" aria-live="polite"></p>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th></tr></thead>
+          <tbody data-admin-users></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-panel" aria-labelledby="admin-create-title">
+      <h2 id="admin-create-title">Crear una cuenta</h2>
+      <form class="admin-create-form" data-admin-create-form>
+        <label for="admin-display-name">Nombre para mostrar</label>
+        <input id="admin-display-name" name="displayName" minlength="2" maxlength="80" required>
+        <label for="admin-username">Usuario</label>
+        <input id="admin-username" name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" required>
+        <label for="admin-password">Contraseña temporal</label>
+        <input id="admin-password" name="password" type="password" minlength="8" maxlength="64" required>
+        <label for="admin-role">Rol</label>
+        <select id="admin-role" name="role" required>
+          <option value="ESTUDIANTE">Estudiante</option>
+          <option value="PROFESOR">Profesor</option>
+          <option value="ADMIN">Administrador</option>
+        </select>
+        <p class="auth-error" data-form-error role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary">Crear cuenta</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

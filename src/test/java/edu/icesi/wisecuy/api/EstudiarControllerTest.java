@@ -60,9 +60,10 @@ class EstudiarControllerTest {
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
     void renderizaTodasLasPantallasThymeleaf() throws Exception {
         for (String ruta : List.of(
-                "/", "/estudiar", "/estudiar/unidad", "/estudiar/cuestionario",
+                "/", "/login", "/registro", "/admin", "/estudiar", "/estudiar/unidad", "/estudiar/cuestionario",
                 "/estudiar/cuestionario/correcto", "/estudiar/cuestionario/incorrecto",
                 "/estudiar/fichas", "/estudiar/fichas/respuesta", "/jugar/ia",
                 "/jugar/ia/correcto", "/jugar/ia/incorrecto", "/jugar/online",
@@ -160,6 +161,31 @@ class EstudiarControllerTest {
 
         mvc.perform(get("/api/auth/me").session((org.springframework.mock.web.MockHttpSession) session))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.role").value("ESTUDIANTE"));
+    }
+
+    @Test
+    @WithMockUser(roles = "ESTUDIANTE")
+    void estudianteNoPuedeConsultarRankingNiAdministrarUsuarios() throws Exception {
+        mvc.perform(get("/api/ranking")).andExpect(status().isForbidden());
+        mvc.perform(get("/api/admin/users")).andExpect(status().isForbidden());
+        mvc.perform(get("/ranking")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "PROFESOR")
+    void profesorPuedeVerRankingPeroNoAdministrarUsuarios() throws Exception {
+        mvc.perform(get("/api/ranking")).andExpect(status().isOk());
+        mvc.perform(get("/api/admin/users")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void registroPublicoSiempreCreaEstudiante() throws Exception {
+        mvc.perform(post("/api/auth/register").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"new_student\",\"displayName\":\"Nuevo estudiante\","
+                                + "\"password\":\"password123\",\"role\":\"ADMIN\"}"))
+                .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.role").value("ESTUDIANTE"));
     }
 }
