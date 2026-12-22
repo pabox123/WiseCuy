@@ -1,9 +1,5 @@
-/* ==========================================================================
-   WiseCuy - Component Styles
-   Botones, tarjetas, formularios, modales, chips, badges, etc.
-   ========================================================================== */
 
-/* ---- Botones ---- */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -24,7 +20,6 @@
   cursor: not-allowed;
 }
 
-/* Tamaños */
 .btn-sm {
   padding: var(--space-2) var(--space-4);
   font-size: var(--fs-sm);
@@ -43,7 +38,6 @@
   border-radius: var(--radius-xl);
 }
 
-/* Variantes */
 .btn-primary {
   background: var(--color-azul-icesi);
   color: var(--color-blanco);
@@ -51,8 +45,7 @@
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #4343d6;
-  border-color: #4343d6;
+  filter: brightness(0.92);
   color: var(--color-blanco);
 }
 
@@ -80,47 +73,45 @@
 
 .btn-success {
   background: var(--color-verde-icesi);
-  color: var(--color-blanco);
+  color: var(--color-negro);
   border-color: var(--color-verde-icesi);
 }
 
 .btn-success:hover:not(:disabled) {
-  background: #3da868;
-  border-color: #3da868;
+  filter: brightness(0.92);
 }
 
 .btn-error {
   background: var(--color-naranja-icesi);
-  color: var(--color-blanco);
+  color: var(--color-negro);
   border-color: var(--color-naranja-icesi);
 }
 
 .btn-error:hover:not(:disabled) {
-  background: #d45a33;
-  border-color: #d45a33;
+  filter: brightness(0.92);
 }
 
 .btn-accent {
   background: var(--color-morado-icesi);
-  color: var(--color-blanco);
+  color: var(--color-negro);
   border-color: var(--color-morado-icesi);
 }
 
 .btn-accent:hover:not(:disabled) {
-  background: #7249e0;
-  border-color: #7249e0;
+  filter: brightness(0.92);
+  color: var(--color-blanco);
 }
 
 .btn-warning {
   background: var(--color-amarillo-icesi);
-  color: var(--color-azul-icesi);
+  color: var(--color-acento-cuypoints-texto);
   border-color: var(--color-amarillo-icesi);
   font-weight: var(--font-weight-extrabold);
 }
 
 .btn-warning:hover:not(:disabled) {
-  background: #d4db55;
-  color: var(--color-azul-icesi);
+  filter: brightness(0.92);
+  color: var(--color-acento-cuypoints-texto);
 }
 
 .btn-ghost {
@@ -134,7 +125,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Botón icono circular */
 .btn-icon {
   width: 48px;
   height: 48px;
@@ -155,7 +145,6 @@
   height: 56px;
 }
 
-/* ---- Tarjetas ---- */
 .card {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -166,7 +155,7 @@
 
 .card:hover {
   box-shadow: var(--shadow-md);
-  border-color: var(--color-gris-1);
+  border-color: var(--color-texto-secundario);
 }
 
 .card-header {
@@ -187,7 +176,6 @@
   gap: var(--space-3);
 }
 
-/* ---- Chips / Badges ---- */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -208,13 +196,13 @@
 
 .chip-success {
   background: rgba(76, 185, 121, 0.1);
-  color: var(--color-verde-icesi);
+  color: var(--color-texto-correcto);
   border: var(--border-width) solid var(--color-verde-icesi);
 }
 
 .chip-error {
   background: rgba(233, 104, 59, 0.1);
-  color: var(--color-naranja-icesi);
+  color: var(--color-texto-error);
   border: var(--border-width) solid var(--color-naranja-icesi);
 }
 
@@ -226,16 +214,15 @@
 
 .chip-accent {
   background: rgba(134, 92, 240, 0.1);
-  color: var(--color-morado-icesi);
+  color: var(--color-texto-acento);
   border: var(--border-width) solid var(--color-morado-icesi);
 }
 
 .chip-locked {
   background: var(--color-gris-2);
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
 }
 
-/* ---- Formularios ---- */
 .form-group {
   margin-bottom: var(--space-5);
 }
@@ -265,17 +252,21 @@
   outline: none;
 }
 
+.form-input:focus-visible {
+  outline: 3px solid var(--color-azul-icesi);
+  outline-offset: 2px;
+}
+
 .form-input::placeholder {
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
 }
 
 .form-input:disabled {
   background: var(--color-gris-2);
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   cursor: not-allowed;
 }
 
-/* Radio / Checkbox hack para estados visuales */
 .radio-group,
 .checkbox-group {
   display: flex;
@@ -353,7 +344,6 @@
   box-shadow: 0 0 0 3px var(--color-azul-icesi-tint-10);
 }
 
-/* ---- Modal (CSS :target) ---- */
 .modal {
   position: fixed;
   inset: 0;
@@ -366,7 +356,6 @@
   transition: opacity var(--transition-base), visibility var(--transition-base);
 }
 
-.modal:target,
 .modal.is-open {
   opacity: 1;
   visibility: visible;
@@ -391,7 +380,6 @@
   transition: transform var(--transition-base);
 }
 
-.modal:target .modal-content,
 .modal.is-open .modal-content {
   transform: scale(1);
 }
@@ -406,7 +394,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   transition: all var(--transition-fast);
 }
 
@@ -428,13 +416,13 @@
 
 .result-icon.success {
   background: rgba(76, 185, 121, 0.1);
-  color: var(--color-verde-icesi);
+  color: var(--color-texto-correcto);
   border: var(--border-width) solid var(--color-verde-icesi);
 }
 
 .result-icon.error {
   background: rgba(233, 104, 59, 0.1);
-  color: var(--color-naranja-icesi);
+  color: var(--color-texto-error);
   border: var(--border-width) solid var(--color-naranja-icesi);
 }
 
@@ -478,7 +466,6 @@
   overflow: hidden;
 }
 
-/* ---- Navegación (Navbar) ---- */
 .navbar {
   position: fixed;
   top: 0;
@@ -503,6 +490,11 @@
   color: var(--color-azul-icesi);
 }
 
+.navbar-brand-text {
+  display: inline-block;
+  line-height: 1;
+}
+
 .navbar-brand:hover {
   color: var(--color-azul-icesi);
 }
@@ -513,7 +505,6 @@
   gap: var(--space-3);
 }
 
-/* ---- Sidebar ---- */
 .sidebar {
   width: var(--sidebar-width);
   background: var(--color-blanco);
@@ -564,7 +555,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* ---- Volver / Inicio (fragmento) ---- */
 .header-actions {
   position: fixed;
   top: calc(var(--header-height) + var(--space-4));
@@ -603,7 +593,6 @@
   box-shadow: var(--shadow-md);
 }
 
-/* ---- Grilla de preguntas (cuestionario) ---- */
 .question-grid {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
@@ -638,16 +627,15 @@
 .question-grid-btn.answered {
   background: var(--color-verde-icesi);
   border-color: var(--color-verde-icesi);
-  color: var(--color-blanco);
+  color: var(--color-negro);
 }
 
 .question-grid-btn.wrong {
   background: var(--color-naranja-icesi);
   border-color: var(--color-naranja-icesi);
-  color: var(--color-blanco);
+  color: var(--color-negro);
 }
 
-/* ---- Fichas (Flashcards) ---- */
 .flashcard {
   perspective: 1000px;
   width: 100%;
@@ -731,7 +719,6 @@
   cursor: not-allowed;
 }
 
-/* ---- Avatares ---- */
 .avatar {
   width: 100%;
   height: 100%;
@@ -767,7 +754,6 @@
   z-index: -1;
 }
 
-/* ---- Ranking Podium ---- */
 .podium {
   display: flex;
   align-items: flex-end;
@@ -819,7 +805,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* ---- Utilidades de Layout ---- */
 .flex { display: flex; }
 .flex-col { flex-direction: column; }
 .items-center { align-items: center; }
@@ -852,7 +837,6 @@
 .mb-6 { margin-bottom: var(--space-6); }
 .mb-8 { margin-bottom: var(--space-8); }
 
-/* Responsive */
 @media (max-width: 1024px) {
   :root {
     --sidebar-width: 240px;

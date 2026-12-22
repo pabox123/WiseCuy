@@ -65,6 +65,16 @@
             Pregunta Siguiente
           </a>
         </div>
+
+        <section class="study-results" data-quiz-results hidden aria-live="polite" aria-labelledby="quiz-result-title">
+          <h2 id="quiz-result-title" tabindex="-1" data-quiz-completed>Cuestionario completado</h2>
+          <p class="study-results-score" data-quiz-score></p>
+          <p data-quiz-message></p>
+          <div class="study-results-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-quiz-replay>Intentar de nuevo</button>
+            <a th:href="@{/estudiar}" class="btn btn-secondary btn-lg">Volver a estudiar</a>
+          </div>
+        </section>
       </main>
     </div>
   </div>

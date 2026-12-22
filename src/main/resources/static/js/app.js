@@ -119,9 +119,10 @@
     });
 
     document.addEventListener('click', (event) => {
-      const trigger = event.target.closest('a[href^="#"]');
+      const trigger = event.target.closest('[data-modal-target], a[href^="#"]');
       if (!trigger) return;
-      const modal = document.getElementById(trigger.hash.slice(1));
+      const modalId = trigger.dataset.modalTarget || trigger.hash.slice(1);
+      const modal = document.getElementById(modalId.replace(/^#/, ''));
       if (!modal?.matches('.modal[role="dialog"]')) return;
       event.preventDefault();
       openModal(modal, trigger);
@@ -169,6 +170,7 @@
       const count = container.querySelector('[data-flashcard-count]') || container.querySelector('.fichas-header > div:last-child');
       const [previous, next] = container.querySelectorAll('.fichas-nav .flashcard-arrow');
       const flip = container.querySelector('.fichas-btn');
+      const resultsPanel = container.querySelector('[data-flashcard-results]');
       if (!card || !question || !answer) return;
 
       let index = 0;
@@ -185,17 +187,41 @@
         if (flip) flip.textContent = isFlipped ? 'Ver pregunta' : 'Ver respuesta';
       };
       let completed = false;
-      const flipCard = () => {
-        card.classList.toggle('flipped');
-        render();
-        if (index === flashcards.length - 1 && card.classList.contains('flipped') && !completed) {
-          completed = true;
+      const showCompletion = () => {
+        completed = true;
+        if (!resultsPanel) {
           showMessageModal('Fichas completadas', 'Terminaste de repasar las cinco fichas.', [
             { label: 'Volver a estudiar', href: '/estudiar' },
             { label: 'Repasar de nuevo', action: () => { index = 0; card.classList.remove('flipped'); render(); completed = false; } },
           ]);
+          return;
+        }
+        container.querySelector('.fichas-header').hidden = true;
+        container.querySelector('.fichas-card-container').hidden = true;
+        container.querySelector('.fichas-nav').hidden = true;
+        container.querySelector('.cuestionario-actions').hidden = true;
+        resultsPanel.hidden = false;
+        resultsPanel.querySelector('h2').focus();
+      };
+      const flipCard = () => {
+        card.classList.toggle('flipped');
+        render();
+        if (index === flashcards.length - 1 && card.classList.contains('flipped') && !completed) {
+          showCompletion();
         }
       };
+      resultsPanel?.querySelector('[data-flashcard-replay]')?.addEventListener('click', () => {
+        completed = false;
+        index = 0;
+        card.classList.remove('flipped');
+        resultsPanel.hidden = true;
+        container.querySelector('.fichas-header').hidden = false;
+        container.querySelector('.fichas-card-container').hidden = false;
+        container.querySelector('.fichas-nav').hidden = false;
+        container.querySelector('.cuestionario-actions').hidden = false;
+        render();
+        card.focus();
+      });
       flip?.addEventListener('click', (event) => {
         event.preventDefault();
         flipCard();
@@ -242,6 +268,7 @@
     const options = [...main.querySelectorAll('.cuestionario-option')];
     const grid = [...main.querySelectorAll('.question-grid-btn')];
     const label = main.querySelector('.cuestionario-header .cuestionario-grid-label');
+    const resultPanel = main.querySelector('[data-quiz-results]');
     let next = main.querySelector('[data-quiz-next]');
     if (!next) {
       next = main.querySelector('.cuestionario-actions a');
@@ -257,6 +284,37 @@
     const feedback = liveRegion(main);
     const answers = Array(quizQuestions.length).fill(null);
     let current = 0;
+    const showResults = () => {
+      const score = answers.filter((answer, index) => answer === quizQuestions[index].answer).length;
+      if (!resultPanel) {
+        showMessageModal(`Resultado: ${score} de ${quizQuestions.length}`, 'Cuestionario completado.', [
+          { label: 'Volver a estudiar', href: '/estudiar' },
+        ]);
+        return;
+      }
+      const unit = main.querySelector('.cuestionario-unit').textContent.match(/unidad\s+\d+/i)?.[0] || 'Unidad 1';
+      resultPanel.querySelector('[data-quiz-completed]').textContent = `COMPLETASTE: ${unit.toUpperCase()}`;
+      resultPanel.querySelector('[data-quiz-score]').textContent = `Puntuación: ${score} de ${quizQuestions.length}`;
+      resultPanel.querySelector('[data-quiz-message]').textContent =
+        score >= 6 ? '¡Buen trabajo! Completaste el cuestionario.' : 'Cuestionario completado. Repasa el contenido e inténtalo de nuevo.';
+      main.querySelector('.cuestionario-header').hidden = true;
+      main.querySelector('.cuestionario-question').hidden = true;
+      main.querySelector('.cuestionario-grid').hidden = true;
+      main.querySelector('.cuestionario-actions').hidden = true;
+      resultPanel.hidden = false;
+      resultPanel.querySelector('h2').focus();
+    };
+    resultPanel?.querySelector('[data-quiz-replay]')?.addEventListener('click', () => {
+      answers.fill(null);
+      current = 0;
+      resultPanel.hidden = true;
+      main.querySelector('.cuestionario-header').hidden = false;
+      main.querySelector('.cuestionario-question').hidden = false;
+      main.querySelector('.cuestionario-grid').hidden = false;
+      main.querySelector('.cuestionario-actions').hidden = false;
+      render();
+      questionText.focus();
+    });
 
     const render = () => {
       const entry = quizQuestions[current];
@@ -312,11 +370,7 @@
         questionText.focus?.();
         return;
       }
-      const score = answers.filter((answer, index) => answer === quizQuestions[index].answer).length;
-      showMessageModal(`Resultado: ${score} de ${quizQuestions.length}`, score >= 6 ? '¡Buen trabajo! Completaste el cuestionario.' : 'Cuestionario completado. Puedes repasar las respuestas y volver a intentarlo.', [
-        { label: 'Volver a estudiar', href: '/estudiar' },
-        { label: 'Intentar de nuevo', action: () => { answers.fill(null); current = 0; render(); } },
-      ]);
+      showResults();
     });
     render();
   };
@@ -386,8 +440,6 @@
     { name: 'Unidad 3: La Gran Colombia y el Siglo XIX', question: '¿Quién fue el principal líder de la independencia de la Nueva Granada?', options: ['Simón Bolívar', 'Francisco de Paula Santander', 'Antonio Nariño'], answer: 0 },
     { name: 'Unidad 4: El Siglo XX: Violencia y Frente Nacional', question: '¿Qué acontecimiento de 1948 desencadenó el Bogotazo?', options: ['La firma del Frente Nacional', 'El asesinato de Jorge Eliécer Gaitán', 'La separación de Panamá'], answer: 1 },
   ];
-  const nextDepartmentalMatch = 'Próximo Enfrentamiento Departamental: elPabox vs Juandb20, 14:20 p. m.';
-
   const initGame = () => {
     const main = document.querySelector('.jugar-content');
     const isOnline = location.pathname.includes('/online');
@@ -403,6 +455,26 @@
     let answered = false;
     const results = Array(gameQuestions.length).fill(null);
     const onlineResults = main.querySelector('[data-online-results]');
+    const iaResults = main.querySelector('[data-ia-results]');
+    const showIaResults = () => {
+      if (!iaResults) return;
+      const score = results.filter(Boolean).length;
+      const answeredCount = results.filter((result) => result !== null).length;
+      main.querySelector('.jugar-main').hidden = true;
+      iaResults.querySelector('[data-ia-score]').textContent = `${score} de ${gameQuestions.length}`;
+      iaResults.querySelector('[data-ia-correct]').textContent =
+        `Respondiste ${answeredCount} de ${gameQuestions.length} preguntas (${score} correctas).`;
+      iaResults.hidden = false;
+      iaResults.querySelector('#ia-results-title').focus();
+    };
+    const replayIaMatch = () => {
+      results.fill(null);
+      current = 0;
+      renderUnit();
+      iaResults.hidden = true;
+      main.querySelector('.jugar-main').hidden = false;
+      question.focus();
+    };
     const showOnlineResults = () => {
       const score = results.filter(Boolean).length;
       const answeredCount = results.filter((result) => result !== null).length;
@@ -514,14 +586,7 @@
                 renderUnit();
                 return;
               }
-              const score = results.filter(Boolean).length;
-              showMessageModal('Práctica completada', `Respondiste correctamente ${score} de ${gameQuestions.length} preguntas. ${nextDepartmentalMatch}`, [
-                { label: 'Volver a estudiar', href: '/estudiar' },
-                { label: 'Repetir práctica', action: () => { results.fill(null); current = 0; renderUnit(); } },
-              ], () => {
-                answered = false;
-                options.forEach((option) => { option.disabled = false; });
-              });
+              showIaResults();
             },
           },
         ]);
@@ -530,14 +595,12 @@
 
     const finish = document.querySelector('.finish-btn');
     finish?.addEventListener('click', () => {
-      const score = results.filter(Boolean).length;
-      showMessageModal('Práctica finalizada', `Respondiste correctamente ${score} de ${gameQuestions.length} preguntas. ${nextDepartmentalMatch}`, [
-        { label: 'Volver a estudiar', href: '/estudiar' },
-        { label: 'Seguir practicando', action: renderUnit },
-      ]);
+      showIaResults();
     });
     if (isOnline) {
       main.querySelector('[data-online-replay]')?.addEventListener('click', replayOnlineMatch);
+    } else {
+      iaResults?.querySelector('[data-ia-replay]')?.addEventListener('click', replayIaMatch);
     }
     renderUnit();
   };

@@ -1,7 +1,4 @@
-/* ==========================================================================
-   WiseCuy - Base Styles
-   Reset, tipografía, utilidades globales
-   ========================================================================== */
+
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -29,7 +26,6 @@ body {
   flex-direction: column;
 }
 
-/* Tipografía */
 h1, h2, h3, h4, h5, h6 {
   font-weight: var(--font-weight-extrabold);
   line-height: 1.2;
@@ -56,7 +52,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-morado-icesi);
+  color: var(--color-texto-acento);
 }
 
 img {
@@ -78,7 +74,6 @@ input, textarea, select {
   font-size: inherit;
 }
 
-/* Utilidades de texto */
 .text-center { text-align: center; }
 .text-left { text-align: left; }
 .text-right { text-align: right; }
@@ -86,10 +81,10 @@ input, textarea, select {
 .text-primary { color: var(--color-azul-icesi); }
 .text-white { color: var(--color-blanco); }
 .text-black { color: var(--color-negro); }
-.text-success { color: var(--color-verde-icesi); }
-.text-error { color: var(--color-naranja-icesi); }
-.text-warning { color: var(--color-amarillo-icesi); }
-.text-muted { color: var(--color-gris-1); }
+.text-success { color: var(--color-texto-correcto); }
+.text-error { color: var(--color-texto-error); }
+.text-warning { color: var(--color-acento-cuypoints-texto); }
+.text-muted { color: var(--color-texto-secundario); }
 
 .font-medium { font-weight: var(--font-weight-medium); }
 .font-semibold { font-weight: var(--font-weight-semibold); }
@@ -98,7 +93,6 @@ input, textarea, select {
 
 .uppercase { text-transform: uppercase; letter-spacing: 0.05em; }
 
-/* Subtítulos con drop shadow sutil (según Figma) */
 .subtitle {
   font-size: var(--fs-2xl);
   font-weight: var(--font-weight-bold);
@@ -107,7 +101,6 @@ input, textarea, select {
   letter-spacing: -0.01em;
 }
 
-/* Contenedor principal */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -115,7 +108,6 @@ input, textarea, select {
   padding: 0 var(--container-padding);
 }
 
-/* Layout de página */
 .page {
   flex: 1;
   display: flex;
@@ -128,7 +120,6 @@ input, textarea, select {
   padding: var(--space-6) var(--container-padding);
 }
 
-/* Visually hidden para accesibilidad */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -141,7 +132,6 @@ input, textarea, select {
   border: 0;
 }
 
-/* Skip link */
 .skip-link {
   position: absolute;
   top: -100%;
@@ -157,4 +147,8 @@ input, textarea, select {
 
 .skip-link:focus {
   top: var(--space-4);
+}
+
+[hidden] {
+  display: none !important;
 }

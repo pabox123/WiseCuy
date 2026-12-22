@@ -14,7 +14,7 @@
     <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
 
     <div class="jugar-layout">
-      <!-- Sidebar Jugar IA -->
+
       <aside class="sidebar jugar-sidebar" aria-label="Panel de juego IA">
         <div class="jugar-sidebar-section">
           <h3 class="jugar-sidebar-title">Regreso a unidades de estudio</h3>
@@ -57,7 +57,6 @@
         </div>
       </aside>
 
-      <!-- Contenido Principal -->
       <main class="jugar-content" id="main-content" role="main" data-game-mode="ia">
         <header class="jugar-header">
           <div>
@@ -99,6 +98,22 @@
             </button>
           </div>
         </div>
+
+        <section class="online-results ia-results" data-ia-results hidden aria-live="polite" aria-labelledby="ia-results-title">
+          <div class="online-results-flag" aria-hidden="true">🏁</div>
+          <h2 id="ia-results-title" tabindex="-1">Partida finalizada</h2>
+          <p class="online-results-score">Tu puntuación: <strong data-ia-score>0 de 4</strong></p>
+          <p data-ia-correct>Respondiste 0 de 4 preguntas correctamente.</p>
+          <section class="online-results-matchup" aria-labelledby="ia-next-match-title">
+            <h3 id="ia-next-match-title">Próximo Enfrentamiento Departamental</h3>
+            <p><strong>elPabox</strong> vs <strong>Juandb20</strong></p>
+            <p>Hora: 14:20 p. m.</p>
+          </section>
+          <div class="ia-result-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-ia-replay>Jugar de nuevo</button>
+            <a th:href="@{/}" class="btn btn-secondary btn-lg">Volver al inicio</a>
+          </div>
+        </section>
       </main>
     </div>
   </div>

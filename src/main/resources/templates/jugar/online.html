@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head th:replace="~{fragments/head :: head('Jugar Online', 'jugar.css')}">
+<head th:replace="~{fragments/head :: head(pageTitle='Jugar Online', screenCss='jugar.css')}">
 </head>
 <body>
   <div class="page">
@@ -14,7 +14,7 @@
     <th:block th:replace="~{fragments/volver-inicio :: volver-inicio}"/>
 
     <div class="jugar-layout">
-      <!-- Sidebar Online -->
+
       <aside class="sidebar jugar-sidebar" aria-label="Panel de juego Online">
         <div class="jugar-sidebar-section">
           <h3 class="jugar-sidebar-title">Ranking</h3>
@@ -60,7 +60,7 @@
                 </div>
                 <span class="enfrentamiento-name">elPabox</span>
               </div>
-              <span style="font-weight: var(--font-weight-bold); color: var(--color-gris-1);">vs</span>
+              <span style="font-weight: var(--font-weight-bold); color: var(--color-texto-secundario);">vs</span>
               <div class="enfrentamiento-player">
                 <div class="enfrentamiento-avatar avatar-placeholder" aria-hidden="true">
                   <span style="font-weight: var(--font-weight-bold);">JD</span>
@@ -91,7 +91,6 @@
         </div>
       </aside>
 
-      <!-- Contenido Principal -->
       <main class="jugar-content" id="main-content" role="main" hidden>
         <header class="jugar-header">
           <div>

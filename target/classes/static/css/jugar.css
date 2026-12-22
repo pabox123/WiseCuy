@@ -1,6 +1,4 @@
-/* ==========================================================================
-   WiseCuy - Jugar Screens Styles (IA & Online)
-   ========================================================================== */
+
 
 .jugar-layout {
   display: grid;
@@ -35,11 +33,10 @@
 
 .jugar-unit {
   font-size: var(--fs-base);
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   font-weight: var(--font-weight-medium);
 }
 
-/* Sidebar Jugar */
 .jugar-sidebar {
   background: var(--color-blanco);
   border-right: var(--border-width) solid var(--color-borde);
@@ -89,7 +86,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Stats Box */
 .stats-box {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -122,12 +118,11 @@
 }
 
 .stats-value.purple {
-  color: var(--color-morado-icesi);
+  color: var(--color-texto-acento);
 }
 
-/* Canjear a Puntos Colombia */
 .canjear-box {
-  background: linear-gradient(135deg, var(--color-amarillo-icesi), #f0f45a);
+  background: var(--color-amarillo-icesi);
   border-radius: var(--radius-xl);
   padding: var(--space-5);
   text-align: center;
@@ -147,7 +142,6 @@
   opacity: 0.9;
 }
 
-/* Terminar modo práctica */
 .finish-btn {
   width: 100%;
   justify-content: center;
@@ -157,11 +151,9 @@
 }
 
 .finish-btn:hover {
-  background: #d45a33;
-  border-color: #d45a33;
+  filter: brightness(0.92);
 }
 
-/* Área central de juego */
 .jugar-main {
   display: flex;
   flex-direction: column;
@@ -169,6 +161,75 @@
   gap: var(--space-8);
   width: 100%;
   max-width: 700px;
+}
+
+.online-waiting {
+  margin: var(--space-8) auto;
+  max-width: 34rem;
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--color-texto);
+  background: var(--color-blanco);
+  border: var(--border-width) solid var(--color-borde);
+  border-radius: var(--radius-xl);
+}
+
+.online-results {
+  width: min(100%, 700px);
+  margin: 0 auto;
+  padding: var(--space-8);
+  text-align: center;
+  background: var(--color-blanco);
+  border: var(--border-width) solid var(--color-borde);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.online-results h2 {
+  margin-bottom: var(--space-3);
+}
+
+.online-results-score {
+  color: var(--color-azul-icesi);
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-2);
+}
+
+.online-results-matchup {
+  margin: var(--space-6) auto;
+  padding: var(--space-5);
+  max-width: 32rem;
+  background: var(--color-azul-icesi-tint-05);
+  border: var(--border-width) solid var(--color-borde);
+  border-radius: var(--radius-lg);
+}
+
+.online-results-matchup h3 {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-3);
+}
+
+.online-results-flag {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-4xl);
+}
+
+.loading-indicator {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 4px solid var(--color-azul-icesi-tint-10);
+  border-top-color: var(--color-azul-icesi);
+  border-radius: 50%;
+  margin: 0 auto var(--space-4);
+  animation: loading-spin 1s linear infinite;
+}
+
+.ia-results {
+  width: 100%;
+}
+
+@keyframes loading-spin {
+  to { transform: rotate(360deg); }
 }
 
 .jugar-question-card {
@@ -251,7 +312,6 @@
   border: var(--border-width) solid var(--color-azul-icesi);
 }
 
-/* Estados */
 .jugar-option.selected {
   border-color: var(--color-azul-icesi);
   background: var(--color-azul-icesi-tint-05);
@@ -269,17 +329,16 @@
 
 .jugar-option.correct .jugar-option-letter {
   background: var(--color-verde-icesi);
-  color: var(--color-blanco);
+  color: var(--color-negro);
   border-color: var(--color-verde-icesi);
 }
 
 .jugar-option.incorrect .jugar-option-letter {
   background: var(--color-naranja-icesi);
-  color: var(--color-blanco);
+  color: var(--color-negro);
   border-color: var(--color-naranja-icesi);
 }
 
-/* Online Sidebar - Ranking */
 .online-ranking {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -317,9 +376,9 @@
   flex-shrink: 0;
 }
 
-.ranking-position.gold { background: #fff3cd; color: #b8860b; }
-.ranking-position.silver { background: #e2e2e2; color: #888; }
-.ranking-position.bronze { background: #f5e6d3; color: #cd7f32; }
+.ranking-position.gold { background: #fff3cd; color: #765500; }
+.ranking-position.silver { background: #e2e2e2; color: #555555; }
+.ranking-position.bronze { background: #f5e6d3; color: #7a4511; }
 
 .ranking-info {
   flex: 1;
@@ -341,7 +400,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Próximo enfrentamiento */
 .enfrentamiento-box {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -353,7 +411,7 @@
 .enfrentamiento-title {
   font-size: var(--fs-sm);
   font-weight: var(--font-weight-bold);
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: var(--space-2);
@@ -394,7 +452,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* CuyShop access */
 .cuyshop-link {
   display: flex;
   align-items: center;
@@ -415,7 +472,6 @@
   color: var(--color-blanco);
 }
 
-/* Modal resultado IA */
 .ia-result-content {
   max-width: 420px;
 }
@@ -436,16 +492,16 @@
 }
 
 .ia-result-title.success {
-  color: var(--color-verde-icesi);
+  color: var(--color-texto-correcto);
 }
 
 .ia-result-title.error {
-  color: var(--color-naranja-icesi);
+  color: var(--color-texto-error);
 }
 
 .ia-result-message {
   font-size: var(--fs-lg);
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   margin-bottom: var(--space-8);
 }
 

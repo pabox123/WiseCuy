@@ -1,6 +1,4 @@
-/* ==========================================================================
-   WiseCuy - Tienda Screen Styles
-   ========================================================================== */
+
 
 .tienda-screen {
   background: var(--color-azul-icesi);
@@ -34,7 +32,6 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* Medallas / Badges principales */
 .tienda-badges {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -53,7 +50,7 @@
 }
 
 .tienda-badge:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.4);
   transform: translateY(-4px);
   box-shadow: var(--shadow-xl);
@@ -98,10 +95,9 @@
 
 .tienda-badge-btn:hover {
   background: var(--color-amarillo-icesi);
-  color: var(--color-azul-icesi);
+  color: var(--color-negro);
 }
 
-/* Avatar Screen */
 .avatar-screen {
   background: var(--color-blanco);
   color: var(--color-texto);
@@ -142,7 +138,6 @@
   }
 }
 
-/* Lista de avatares (izquierda) */
 .avatar-list {
   display: flex;
   flex-direction: column;
@@ -199,6 +194,13 @@
   position: relative;
 }
 
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
 .avatar-thumb.locked::after {
   content: '';
   position: absolute;
@@ -214,7 +216,7 @@
   position: absolute;
   width: 20px;
   height: 20px;
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   z-index: 1;
 }
 
@@ -235,14 +237,13 @@
 .avatar-price {
   font-size: var(--fs-sm);
   font-weight: var(--font-weight-bold);
-  color: var(--color-morado-icesi);
+  color: var(--color-texto-acento);
 }
 
 .avatar-price.free {
-  color: var(--color-verde-icesi);
+  color: var(--color-texto-correcto);
 }
 
-/* Avatar detalle (derecha) */
 .avatar-detail {
   position: sticky;
   top: calc(var(--header-height) + var(--space-8));
@@ -267,6 +268,23 @@
   font-weight: var(--font-weight-extrabold);
   font-size: var(--fs-3xl);
   box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-large.locked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.avatar-large .lock-icon {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  color: var(--color-texto-secundario);
+  z-index: 1;
 }
 
 .avatar-detail-name {
@@ -279,12 +297,12 @@
 .avatar-detail-price {
   font-size: var(--fs-xl);
   font-weight: var(--font-weight-bold);
-  color: var(--color-morado-icesi);
+  color: var(--color-texto-acento);
   margin-bottom: var(--space-6);
 }
 
 .avatar-detail-price.free {
-  color: var(--color-verde-icesi);
+  color: var(--color-texto-correcto);
 }
 
 .avatar-buy-btn {
@@ -300,7 +318,6 @@
   cursor: not-allowed;
 }
 
-/* Convertir Screen */
 .convertir-screen {
   background: var(--color-azul-icesi);
   color: var(--color-blanco);
@@ -409,6 +426,11 @@
   outline: none;
 }
 
+.convertir-input:focus-visible {
+  outline: 3px solid var(--color-azul-icesi);
+  outline-offset: 2px;
+}
+
 .convertir-shortcuts {
   display: flex;
   flex-wrap: wrap;
@@ -431,28 +453,28 @@
 .convertir-shortcut:hover {
   background: var(--color-amarillo-icesi);
   border-color: var(--color-amarillo-icesi);
-  color: var(--color-azul-icesi);
+  color: var(--color-negro);
 }
 
 .pago-option.selected {
-  border-color: var(--color-amarillo-icesi);
-  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--color-blanco);
+  background: var(--color-blanco);
+  color: var(--color-azul-icesi);
 }
 
 .convertir-submit {
   width: 100%;
   justify-content: center;
   background: var(--color-amarillo-icesi);
-  color: var(--color-azul-icesi);
+  color: var(--color-acento-cuypoints-texto);
   font-size: var(--fs-lg);
   padding: var(--space-4) var(--space-8);
 }
 
 .convertir-submit:hover {
-  background: #d4db55;
+  filter: brightness(0.92);
 }
 
-/* Pago Screen */
 .pago-screen {
   background: var(--color-azul-icesi);
   color: var(--color-blanco);
@@ -501,8 +523,9 @@
 }
 
 .pago-option:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: var(--color-blanco);
+  border-color: var(--color-blanco);
+  color: var(--color-azul-icesi);
   transform: translateX(8px);
 }
 

@@ -61,6 +61,16 @@
             Pregunta Siguiente
           </a>
         </div>
+
+        <section class="study-results" data-flashcard-results hidden aria-live="polite" aria-labelledby="flashcard-result-title">
+          <h2 id="flashcard-result-title" tabindex="-1">Fichas completadas</h2>
+          <p class="study-results-score">COMPLETASTE: UNIDAD 1</p>
+          <p>Terminaste de repasar las cinco fichas.</p>
+          <div class="study-results-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-flashcard-replay>Repasar de nuevo</button>
+            <a th:href="@{/estudiar}" class="btn btn-secondary btn-lg">Volver a estudiar</a>
+          </div>
+        </section>
       </main>
     </div>
   </div>

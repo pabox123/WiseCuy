@@ -1,6 +1,4 @@
-/* ==========================================================================
-   WiseCuy - Home Screen Styles
-   ========================================================================== */
+
 
 .home-screen {
   background: var(--color-azul-icesi);
@@ -35,7 +33,7 @@
 .home-logo-sub {
   font-size: var(--fs-xl);
   font-weight: var(--font-weight-medium);
-  color: var(--color-amarillo-icesi);
+  color: var(--color-blanco);
   margin-top: var(--space-2);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -68,8 +66,9 @@
 }
 
 .home-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: var(--color-blanco);
+  border-color: var(--color-blanco);
+  color: var(--color-azul-icesi);
   transform: translateY(-4px);
   box-shadow: var(--shadow-xl);
 }
@@ -98,7 +97,7 @@
   align-items: center;
   gap: var(--space-6);
   font-size: var(--fs-sm);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--color-blanco);
 }
 
 .home-footer img {
@@ -106,7 +105,6 @@
   opacity: 0.7;
 }
 
-/* Modal PLAY */
 #play-modal .modal-content {
   max-width: 420px;
   text-align: center;
@@ -120,7 +118,7 @@
 }
 
 .play-modal-subtitle {
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   margin-bottom: var(--space-8);
 }
 
@@ -153,7 +151,7 @@
 }
 
 .play-option.ia {
-  color: var(--color-morado-icesi);
+  color: var(--color-azul-icesi);
 }
 
 .play-option.ia:hover {
@@ -162,7 +160,7 @@
 }
 
 .play-option.online {
-  color: var(--color-verde-icesi);
+  color: var(--color-azul-icesi);
 }
 
 .play-option.online:hover {
@@ -188,7 +186,7 @@
 
 .play-option.online .play-option-icon {
   background: rgba(76, 185, 121, 0.1);
-  color: var(--color-verde-icesi);
+  color: #236d43;
 }
 
 @media (max-width: 768px) {

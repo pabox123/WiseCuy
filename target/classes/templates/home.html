@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
-<head th:replace="~{fragments/head :: head}">
-  <title>WiseCuy</title>
-  <link rel="stylesheet" th:href="@{/css/home.css}">
+<head th:replace="~{fragments/head :: head('Inicio', 'home.css')}">
 </head>
 <body class="home-screen">
-  <!-- Navbar -->
+
   <nav class="navbar" role="navigation" aria-label="Navegación principal">
     <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
       <span class="navbar-brand-text">WiseCuy</span>
     </a>
+    <th:block th:replace="~{fragments/navbar :: empty-actions}"/>
   </nav>
 
   <main class="home-main" id="main-content" role="main">
@@ -18,8 +17,8 @@
       <p class="home-logo-sub">Estudia. Juega. Gana.</p>
     </div>
 
-    <div class="home-buttons" role="list" aria-label="Opciones principales">
-      <a th:href="@{/estudiar}" class="home-btn" role="listitem" aria-label="Estudiar - Repasa unidades y practica">
+    <nav class="home-buttons" aria-label="Opciones principales">
+      <a th:href="@{/estudiar}" class="home-btn" aria-label="Estudiar - Repasa unidades y practica">
         <span class="home-btn-icon" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
@@ -29,16 +28,16 @@
         <span>Estudiar</span>
       </a>
 
-      <a href="#play-modal" class="home-btn" role="listitem" aria-label="Jugar - Modo IA u Online">
+      <button type="button" class="home-btn" aria-label="Jugar - Modo IA u Online" data-modal-target="play-modal">
         <span class="home-btn-icon" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="5 3 19 12 5 21 5 3"/>
           </svg>
         </span>
         <span>Jugar</span>
-      </a>
+      </button>
 
-      <a th:href="@{/tienda}" class="home-btn" role="listitem" aria-label="Tienda - Avatares y CuyPoints">
+      <a th:href="@{/tienda}" class="home-btn" aria-label="Tienda - Avatares y CuyPoints">
         <span class="home-btn-icon" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="21" r="1"/>
@@ -49,7 +48,7 @@
         <span>Tienda</span>
       </a>
 
-      <a th:href="@{/ranking}" class="home-btn" role="listitem" aria-label="Ranking - Top 10 y podio">
+      <a th:href="@{/ranking}" class="home-btn" aria-label="Ranking - Top 10 y podio">
         <span class="home-btn-icon" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="20" x2="18" y2="10"/>
@@ -59,7 +58,7 @@
         </span>
         <span>Ranking</span>
       </a>
-    </div>
+    </nav>
   </main>
 
   <footer class="home-footer" role="contentinfo">
@@ -67,16 +66,15 @@
     <img th:src="@{/img/icesi-logo.svg}" alt="Logo Universidad Icesi" width="80" height="24">
   </footer>
 
-  <!-- Modal PLAY (CSS :target) -->
   <div id="play-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="play-modal-title">
     <div class="modal-overlay" aria-hidden="true"></div>
     <div class="modal-content">
-      <a href="#" class="modal-close" aria-label="Cerrar modal">
+      <button type="button" class="modal-close" aria-label="Cerrar modal">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"/>
           <line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
-      </a>
+      </button>
       <h2 id="play-modal-title" class="play-modal-title">PLAY</h2>
       <p class="play-modal-subtitle">Selecciona un modo de juego</p>
       <div class="play-options">

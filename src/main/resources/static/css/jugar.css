@@ -1,6 +1,4 @@
-/* ==========================================================================
-   WiseCuy - Jugar Screens Styles (IA & Online)
-   ========================================================================== */
+
 
 .jugar-layout {
   display: grid;
@@ -35,11 +33,10 @@
 
 .jugar-unit {
   font-size: var(--fs-base);
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   font-weight: var(--font-weight-medium);
 }
 
-/* Sidebar Jugar */
 .jugar-sidebar {
   background: var(--color-blanco);
   border-right: var(--border-width) solid var(--color-borde);
@@ -89,7 +86,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Stats Box */
 .stats-box {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -122,12 +118,11 @@
 }
 
 .stats-value.purple {
-  color: var(--color-morado-icesi);
+  color: var(--color-texto-acento);
 }
 
-/* Canjear a Puntos Colombia */
 .canjear-box {
-  background: linear-gradient(135deg, var(--color-amarillo-icesi), #f0f45a);
+  background: var(--color-amarillo-icesi);
   border-radius: var(--radius-xl);
   padding: var(--space-5);
   text-align: center;
@@ -147,7 +142,6 @@
   opacity: 0.9;
 }
 
-/* Terminar modo práctica */
 .finish-btn {
   width: 100%;
   justify-content: center;
@@ -157,11 +151,9 @@
 }
 
 .finish-btn:hover {
-  background: #d45a33;
-  border-color: #d45a33;
+  filter: brightness(0.92);
 }
 
-/* Área central de juego */
 .jugar-main {
   display: flex;
   flex-direction: column;
@@ -230,6 +222,10 @@
   border-radius: 50%;
   margin: 0 auto var(--space-4);
   animation: loading-spin 1s linear infinite;
+}
+
+.ia-results {
+  width: 100%;
 }
 
 @keyframes loading-spin {
@@ -316,7 +312,6 @@
   border: var(--border-width) solid var(--color-azul-icesi);
 }
 
-/* Estados */
 .jugar-option.selected {
   border-color: var(--color-azul-icesi);
   background: var(--color-azul-icesi-tint-05);
@@ -334,17 +329,16 @@
 
 .jugar-option.correct .jugar-option-letter {
   background: var(--color-verde-icesi);
-  color: var(--color-blanco);
+  color: var(--color-negro);
   border-color: var(--color-verde-icesi);
 }
 
 .jugar-option.incorrect .jugar-option-letter {
   background: var(--color-naranja-icesi);
-  color: var(--color-blanco);
+  color: var(--color-negro);
   border-color: var(--color-naranja-icesi);
 }
 
-/* Online Sidebar - Ranking */
 .online-ranking {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -382,9 +376,9 @@
   flex-shrink: 0;
 }
 
-.ranking-position.gold { background: #fff3cd; color: #b8860b; }
-.ranking-position.silver { background: #e2e2e2; color: #888; }
-.ranking-position.bronze { background: #f5e6d3; color: #cd7f32; }
+.ranking-position.gold { background: #fff3cd; color: #765500; }
+.ranking-position.silver { background: #e2e2e2; color: #555555; }
+.ranking-position.bronze { background: #f5e6d3; color: #7a4511; }
 
 .ranking-info {
   flex: 1;
@@ -406,7 +400,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* Próximo enfrentamiento */
 .enfrentamiento-box {
   background: var(--color-fondo-recuadro);
   border: var(--border-width) solid var(--color-borde);
@@ -418,7 +411,7 @@
 .enfrentamiento-title {
   font-size: var(--fs-sm);
   font-weight: var(--font-weight-bold);
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: var(--space-2);
@@ -459,7 +452,6 @@
   color: var(--color-azul-icesi);
 }
 
-/* CuyShop access */
 .cuyshop-link {
   display: flex;
   align-items: center;
@@ -480,7 +472,6 @@
   color: var(--color-blanco);
 }
 
-/* Modal resultado IA */
 .ia-result-content {
   max-width: 420px;
 }
@@ -501,16 +492,16 @@
 }
 
 .ia-result-title.success {
-  color: var(--color-verde-icesi);
+  color: var(--color-texto-correcto);
 }
 
 .ia-result-title.error {
-  color: var(--color-naranja-icesi);
+  color: var(--color-texto-error);
 }
 
 .ia-result-message {
   font-size: var(--fs-lg);
-  color: var(--color-gris-1);
+  color: var(--color-texto-secundario);
   margin-bottom: var(--space-8);
 }
 

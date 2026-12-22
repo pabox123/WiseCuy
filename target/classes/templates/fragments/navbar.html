@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html xmlns:th="https://www.thymeleaf.org">
-<th:block th:fragment="navbar">
-  <nav class="navbar" role="navigation" aria-label="Navegación principal">
-    <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
-      <span class="navbar-brand-text">WiseCuy</span>
+<th:block th:fragment="points-actions">
+  <div class="navbar-actions">
+    <th:block th:replace="~{fragments/cuypoints :: chip}"></th:block>
+  </div>
+</th:block>
+<th:block th:fragment="redeem-actions">
+  <div class="navbar-actions">
+    <a href="/tienda/convertir" class="btn btn-ghost" aria-label="Canjear a Puntos Colombia">
+      <span class="chip chip-accent" style="font-size: var(--fs-xs);">
+        <img th:src="@{/img/icesi-logo.svg}" alt="" style="height: 14px; margin-right: var(--space-1);">
+        Canjear a:
+      </span>
     </a>
-    <div class="navbar-actions">
-      <!-- Las acciones específicas de cada pantalla se añaden en el template -->
-    </div>
-  </nav>
+    <th:block th:replace="~{fragments/cuypoints :: chip}"></th:block>
+  </div>
+</th:block>
+<th:block th:fragment="empty-actions">
+  <div class="navbar-actions"></div>
 </th:block>
 </html>
