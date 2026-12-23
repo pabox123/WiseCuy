@@ -2,21 +2,44 @@
 <html xmlns:th="https://www.thymeleaf.org">
 <th:block th:fragment="points-actions">
   <div class="navbar-actions">
-    <th:block th:replace="~{fragments/cuypoints :: chip}"></th:block>
+    <span data-student-feature hidden><th:block th:replace="~{fragments/cuypoints :: chip}"></th:block></span>
+    <a href="/ranking" class="btn btn-ghost" data-teacher-feature hidden>Ranking</a>
+    <a href="/admin" class="btn btn-ghost" data-admin-feature hidden>Administración</a>
+    <th:block th:replace="~{fragments/navbar :: account-menu}"></th:block>
+    <a href="/login" class="btn btn-ghost" data-login-link hidden>Iniciar sesión</a>
+    <a href="/registro" class="btn btn-primary btn-sm" data-register-link hidden>Crear cuenta</a>
   </div>
 </th:block>
 <th:block th:fragment="redeem-actions">
   <div class="navbar-actions">
-    <a href="/tienda/convertir" class="btn btn-ghost" aria-label="Canjear a Puntos Colombia">
+    <a href="/tienda/convertir" class="btn btn-ghost" data-student-feature hidden aria-label="Canjear a Puntos Colombia">
       <span class="chip chip-accent" style="font-size: var(--fs-xs);">
-        <img th:src="@{/img/icesi-logo.svg}" alt="" style="height: 14px; margin-right: var(--space-1);">
+        <img th:src="@{/img/LogoPuntosColombia.webp}" alt="" style="height: 20px; width: 20px; object-fit: contain; margin-right: var(--space-1);">
         Canjear a:
       </span>
     </a>
-    <th:block th:replace="~{fragments/cuypoints :: chip}"></th:block>
+    <span data-student-feature hidden><th:block th:replace="~{fragments/cuypoints :: chip}"></th:block></span>
+    <a href="/ranking" class="btn btn-ghost" data-teacher-feature hidden>Ranking</a>
+    <th:block th:replace="~{fragments/navbar :: account-menu}"></th:block>
+    <a href="/login" class="btn btn-ghost" data-login-link hidden>Iniciar sesión</a>
+    <a href="/registro" class="btn btn-primary btn-sm" data-register-link hidden>Crear cuenta</a>
   </div>
 </th:block>
-<th:block th:fragment="empty-actions">
-  <div class="navbar-actions"></div>
+<th:block th:fragment="session-actions">
+  <div class="navbar-actions">
+    <th:block th:replace="~{fragments/navbar :: account-menu}"></th:block>
+  </div>
+</th:block>
+<th:block th:fragment="account-menu">
+  <details class="navbar-account" data-account-menu hidden>
+    <summary class="navbar-account-summary" aria-label="Abrir menú de cuenta">
+      <span data-current-user></span>
+      <span class="navbar-account-chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="navbar-account-panel">
+      <span class="navbar-account-role" data-current-role></span>
+      <button type="button" class="btn btn-ghost" data-logout>Cerrar sesión</button>
+    </div>
+  </details>
 </th:block>
 </html>

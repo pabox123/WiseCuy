@@ -1,0 +1,5 @@
+edu/icesi/wisecuy/service/EstudiarServiceTest.class
+edu/icesi/wisecuy/api/EstudiarControllerTest.class
+edu/icesi/wisecuy/service/TiendaServiceTest.class
+edu/icesi/wisecuy/service/JugarServiceTest.class
+edu/icesi/wisecuy/config/DemoDataInitializerTest.class

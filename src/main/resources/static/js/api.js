@@ -82,17 +82,11 @@
     region.classList.toggle('is-error', isError);
   };
 
-  const roleLanding = (role) => {
-    if (role === 'ADMIN') return '/admin';
-    if (role === 'PROFESOR') return '/ranking';
-    return '/estudiar';
-  };
-
   const initSession = async () => {
     all('[data-logout]').forEach((button) => button.addEventListener('click', async () => {
       try {
         await post('/api/auth/logout', {});
-        window.location.assign('/login?logout=true');
+        window.location.assign('/');
       } catch (error) {
         showStatus(button.parentElement, error.message, true);
       }
@@ -103,6 +97,11 @@
         element.textContent = user.displayName;
         element.title = user.role;
       });
+      all('[data-current-role]').forEach((element) => {
+        element.textContent = user.role;
+      });
+      all('[data-account-menu]').forEach((element) => { element.hidden = false; });
+      all('[data-login-link], [data-register-link]').forEach((element) => { element.hidden = true; });
       all('[data-cuy-points]').forEach((element) => {
         element.textContent = Number(user.cuypoints).toLocaleString('es-CO');
       });
@@ -115,12 +114,11 @@
       all('[data-admin-feature]').forEach((element) => {
         element.hidden = user.role !== 'ADMIN';
       });
-      if (location.pathname === '/') window.location.replace(roleLanding(user.role));
-      if (document.body.dataset.apiPage === 'auth') window.location.replace(roleLanding(user.role));
     } catch (error) {
       if (document.body.dataset.apiPage !== 'auth') {
         all('[data-login-link]').forEach((link) => { link.hidden = false; });
-        all('[data-logout]').forEach((button) => { button.hidden = true; });
+        all('[data-register-link]').forEach((link) => { link.hidden = false; });
+        all('[data-account-menu]').forEach((element) => { element.hidden = true; });
         if (!['/'].includes(location.pathname)) {
           all('[data-student-feature], [data-teacher-feature], [data-admin-feature]')
             .forEach((element) => { element.hidden = true; });
@@ -137,11 +135,11 @@
       setError(login, '');
       const form = new FormData(login);
       try {
-        const user = await post('/api/auth/login', {
+        await post('/api/auth/login', {
           username: form.get('username'),
           password: form.get('password'),
         });
-        window.location.assign(roleLanding(user.role));
+        window.location.assign('/');
       } catch (error) {
         setError(login, error.message);
       }

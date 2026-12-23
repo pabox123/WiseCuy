@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
 <head th:replace="~{fragments/head :: head('Método de pago', 'tienda.css')}">
 </head>
-<body class="pago-screen">
+<body class="pago-screen" data-api-page="pago">
   <nav class="navbar" role="navigation" aria-label="Navegación principal">
     <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
       <span class="navbar-brand-text">WiseCuy</span>
@@ -20,7 +20,7 @@
     <div class="pago-options" role="radiogroup" aria-label="Métodos de pago disponibles">
       <button type="button" class="pago-option puntos-colombia" role="radio" aria-checked="false" aria-label="Usar Puntos Colombia">
         <div class="pago-option-icon" aria-hidden="true">
-          <img th:src="@{/img/icesi-logo.svg}" alt="Puntos Colombia" style="height: 32px;">
+          <img th:src="@{/img/LogoPuntosColombia.webp}" alt="" class="pago-puntos-logo">
         </div>
         <span>USAR PUNTOS COLOMBIA</span>
       </button>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head('Registro de estudiante', 'auth.css')}">
+</head>
+<body class="auth-screen" data-api-page="auth">
+  <main class="auth-card" id="main-content">
+    <a th:href="@{/}" class="auth-brand" aria-label="WiseCuy - Inicio">
+      <img th:src="@{/img/LogoWiseCuy.webp}" alt="WiseCuy">
+    </a>
+    <h1>Únete a WiseCuy</h1>
+    <p class="auth-intro">Crea tu cuenta de estudiante y empieza a practicar.</p>
+    <form data-register-form novalidate>
+      <label for="register-name">Nombre para mostrar</label>
+      <input id="register-name" name="displayName" autocomplete="name" minlength="2" maxlength="80" required>
+      <label for="register-username">Nombre de usuario</label>
+      <input id="register-username" name="username" autocomplete="username" minlength="3" maxlength="32"
+             pattern="[A-Za-z0-9._-]+" aria-describedby="username-help" required>
+      <small id="username-help">Usa de 3 a 32 letras, números, puntos, guiones o guiones bajos.</small>
+      <label for="register-password">Contraseña</label>
+      <input id="register-password" name="password" type="password" autocomplete="new-password"
+             minlength="8" maxlength="64" required>
+      <p class="auth-error" data-form-error role="alert" hidden></p>
+      <button class="btn btn-primary btn-lg" type="submit">Crear cuenta</button>
+    </form>
+    <p class="auth-switch">¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+    <p class="auth-note">El registro público crea cuentas de estudiante. Profesores y administradores son gestionados por administración.</p>
+  </main>
+</body>
+</html>

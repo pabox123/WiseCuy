@@ -8,12 +8,12 @@
     <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
       <span class="navbar-brand-text">WiseCuy</span>
     </a>
-    <th:block th:replace="~{fragments/navbar :: empty-actions}"/>
+    <th:block th:replace="~{fragments/navbar :: points-actions}"/>
   </nav>
 
   <main class="home-main" id="main-content" role="main">
     <div class="home-logo">
-      <h1 class="home-logo-text">WiseCuy</h1>
+      <img class="home-logo-image" th:src="@{/img/LogoWiseCuy.webp}" alt="WiseCuy">
       <p class="home-logo-sub">Estudia. Juega. Gana.</p>
     </div>
 
@@ -37,7 +37,7 @@
         <span>Jugar</span>
       </button>
 
-      <a th:href="@{/tienda}" class="home-btn" aria-label="Tienda - Avatares y CuyPoints">
+      <a th:href="@{/tienda}" class="home-btn" data-student-feature hidden aria-label="Tienda - Avatares y CuyPoints">
         <span class="home-btn-icon" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="21" r="1"/>
@@ -48,7 +48,7 @@
         <span>Tienda</span>
       </a>
 
-      <a th:href="@{/ranking}" class="home-btn" aria-label="Ranking - Top 10 y podio">
+      <a th:href="@{/ranking}" class="home-btn" data-teacher-feature hidden aria-label="Ranking - Top 10 y podio">
         <span class="home-btn-icon" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="20" x2="18" y2="10"/>
@@ -63,7 +63,6 @@
 
   <footer class="home-footer" role="contentinfo">
     <span>Universidad Icesi - Cali</span>
-    <img th:src="@{/img/icesi-logo.svg}" alt="Logo Universidad Icesi" width="80" height="24">
   </footer>
 
   <div id="play-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="play-modal-title">

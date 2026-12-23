@@ -695,9 +695,14 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => {
+    const apiPage = document.body.dataset.apiPage;
+    const apiConnectedPages = ['admin', 'avatar', 'convertir', 'cuestionario', 'dashboard',
+      'fichas', 'juego', 'ranking', 'unidad', 'pago'];
     initSkipLink();
     initSidebar();
     initModals();
+    if (apiPage === 'dashboard') return;
+    if (apiConnectedPages.includes(apiPage)) return;
     initFlashcards();
     initQuiz();
     initGame();

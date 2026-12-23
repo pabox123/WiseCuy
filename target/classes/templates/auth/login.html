@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/head :: head('Iniciar sesión', 'auth.css')}">
+</head>
+<body class="auth-screen" data-api-page="auth">
+  <main class="auth-card" id="main-content">
+    <a th:href="@{/}" class="auth-brand" aria-label="WiseCuy - Inicio">
+      <img th:src="@{/img/LogoWiseCuy.webp}" alt="WiseCuy">
+    </a>
+    <h1>Qué bueno verte</h1>
+    <p class="auth-intro">Inicia sesión para continuar aprendiendo y jugando.</p>
+    <p class="auth-notice" th:if="${param.registered}" role="status">Cuenta creada. Ya puedes iniciar sesión.</p>
+    <p class="auth-error" th:if="${param.error}" role="alert">Usuario o contraseña incorrectos.</p>
+    <p class="auth-notice" th:if="${param.logout}" role="status">Cerraste sesión.</p>
+    <form data-login-form novalidate>
+      <label for="login-username">Usuario</label>
+      <input id="login-username" name="username" autocomplete="username" required>
+      <label for="login-password">Contraseña</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      <p class="auth-error" data-form-error role="alert" hidden></p>
+      <button class="btn btn-primary btn-lg" type="submit">Iniciar sesión</button>
+    </form>
+    <p class="auth-switch">¿Aún no tienes cuenta? <a th:href="@{/registro}">Regístrate como estudiante</a></p>
+    <a class="auth-back" th:href="@{/}">Volver al inicio</a>
+  </main>
+</body>
+</html>

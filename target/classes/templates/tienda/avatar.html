@@ -2,7 +2,7 @@
 <html xmlns:th="https://www.thymeleaf.org" lang="es">
 <head th:replace="~{fragments/head :: head('Avatares', 'tienda.css')}">
 </head>
-<body class="avatar-screen">
+<body class="avatar-screen" data-api-page="avatar">
   <nav class="navbar" role="navigation" aria-label="Navegación principal">
     <a href="/" class="navbar-brand" aria-label="WiseCuy - Inicio">
       <span class="navbar-brand-text">WiseCuy</span>
@@ -29,7 +29,7 @@
       <aside class="avatar-list" aria-label="Lista de avatares disponibles" role="listbox">
         <button type="button" class="avatar-list-item selected" role="option" aria-selected="true" aria-label="Cuy Salsero - 500 CUYPOINTS - Seleccionado">
           <div class="avatar-thumb avatar-placeholder" aria-hidden="true">
-            <img class="avatar-image" th:src="@{/img/avatar-cuy-salsero.svg}" alt="">
+            <img class="avatar-image" th:src="@{/img/cuySalsero.webp}" alt="">
           </div>
           <div class="avatar-info">
             <p class="avatar-name">Cuy Salsero</p>
@@ -39,7 +39,7 @@
 
         <button type="button" class="avatar-list-item" role="option" aria-selected="false" aria-label="Rey Cuy - 500 CUYPOINTS">
           <div class="avatar-thumb avatar-placeholder" aria-hidden="true">
-            <img class="avatar-image" th:src="@{/img/avatar-rey-cuy.svg}" alt="">
+            <img class="avatar-image" th:src="@{/img/cuyRey.webp}" alt="">
           </div>
           <div class="avatar-info">
             <p class="avatar-name">Rey Cuy</p>
@@ -49,7 +49,7 @@
 
         <button type="button" class="avatar-list-item" role="option" aria-selected="false" aria-label="Cuyquette - 500 CUYPOINTS">
           <div class="avatar-thumb avatar-placeholder" aria-hidden="true">
-            <img class="avatar-image" th:src="@{/img/avatar-cuyquette.svg}" alt="">
+            <img class="avatar-image" th:src="@{/img/cuyCoquette.webp}" alt="">
           </div>
           <div class="avatar-info">
             <p class="avatar-name">Cuyquette</p>
@@ -59,7 +59,7 @@
 
         <button type="button" class="avatar-list-item" role="option" aria-selected="false" aria-label="Cuy Icesista - 800 CUYPOINTS">
           <div class="avatar-thumb avatar-placeholder" aria-hidden="true">
-            <img class="avatar-image" th:src="@{/img/avatar-cuy-icesista.svg}" alt="">
+            <img class="avatar-image" th:src="@{/img/cuyIcesista.webp}" alt="">
           </div>
           <div class="avatar-info">
             <p class="avatar-name">Cuy Icesista</p>
@@ -69,7 +69,7 @@
 
         <button type="button" class="avatar-list-item locked" role="option" aria-selected="false" aria-disabled="true" aria-label="Cuy Galán - 50000 CUYPOINTS - Bloqueado">
           <div class="avatar-thumb avatar-placeholder locked" aria-hidden="true">
-            <img class="avatar-image" th:src="@{/img/avatar-cuy-galan.svg}" alt="">
+            <img class="avatar-image" th:src="@{/img/cuyGalan.webp}" alt="">
             <svg class="lock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -83,7 +83,7 @@
 
         <button type="button" class="avatar-list-item locked" role="option" aria-selected="false" aria-disabled="true" aria-label="Shacuyra - 10000 CUYPOINTS - Bloqueado">
           <div class="avatar-thumb avatar-placeholder locked" aria-hidden="true">
-            <img class="avatar-image" th:src="@{/img/avatar-shacuyra.svg}" alt="">
+            <img class="avatar-image" th:src="@{/img/cuyshakira.webp}" alt="">
             <svg class="lock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -97,7 +97,7 @@
 
         <button type="button" class="avatar-list-item locked" role="option" aria-selected="false" aria-disabled="true" aria-label="Gabriel Cuycia Márquez - 2550 CUYPOINTS - Bloqueado">
           <div class="avatar-thumb avatar-placeholder locked" aria-hidden="true">
-            <img class="avatar-image" th:src="@{/img/avatar-gabriel-cuycia.svg}" alt="">
+            <img class="avatar-image" th:src="@{/img/cuyGarciaMarques.webp}" alt="">
             <svg class="lock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -111,7 +111,7 @@
 
         <button type="button" class="avatar-list-item locked" role="option" aria-selected="false" aria-disabled="true" aria-label="Simón Cuylívar - 5000 CUYPOINTS - Bloqueado">
           <div class="avatar-thumb avatar-placeholder locked" aria-hidden="true">
-            <img class="avatar-image" th:src="@{/img/avatar-simon-cuyliivar.svg}" alt="">
+            <img class="avatar-image" th:src="@{/img/cuySimonCuylibar.webp}" alt="">
             <svg class="lock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -126,7 +126,7 @@
 
       <aside class="avatar-detail" aria-label="Detalle del avatar seleccionado">
         <div class="avatar-large avatar-placeholder avatar-ring" aria-hidden="true">
-          <img class="avatar-image" th:src="@{/img/avatar-cuy-salsero.svg}" alt="">
+          <img class="avatar-image" th:src="@{/img/cuySalsero.webp}" alt="">
         </div>
         <h2 class="avatar-detail-name">Cuy Salsero</h2>
         <p class="avatar-detail-price">500 CUYPOINTS</p>
