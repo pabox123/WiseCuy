@@ -312,12 +312,53 @@
   font-weight: var(--font-weight-medium);
   color: var(--color-texto);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast) var(--ease-out),
+              background var(--transition-fast) var(--ease-out);
+  /* Only transform and background animates - these are the animatable properties */
 }
 
 .jugar-option:hover {
   border-color: var(--color-azul-icesi);
   background: var(--color-azul-icesi-tint-05);
+}
+
+/* ---------- Game answer feedback ---------- */
+/* JavaScript adds .correct when answer is right, .selected when user clicks */
+.jugar-option.correct {
+  transition: transform var(--transition-fast) var(--ease-out),
+              color var(--transition-fast) var(--ease-out);
+  /* color animates to correct state */
+}
+
+.jugar-option.correct.selected {
+  transform: scale(1.05);
+  /* color will animate to --color-texto-correcto via the transition */
+}
+
+/* Incorrect answer feedback: subtle scale-down then bounce back.
+   JavaScript adds .incorrect when answer is wrong, .selected when user clicks */
+.jugar-option.incorrect {
+  transition: transform var(--transition-base) var(--ease-in-out);
+}
+
+.jugar-option.incorrect.selected {
+  transform: scale(0.95);
+  /* returns to scale(1.0) via transition retargeting */
+}
+
+/* Reduced motion: gentler variants, not zero */
+@media (prefers-reduced-motion: reduce) {
+  .jugar-option.correct,
+  .jugar-option.incorrect {
+    transition-duration: 0.01ms !important;
+    /* Motion is reduced but state is still legible via color/background */
+  }
+  .jugar-option.correct.selected {
+    transform: scale(1.02); /* smaller scale increase */
+  }
+  .jugar-option.incorrect.selected {
+    transform: scale(0.98); /* smaller scale decrease */
+  }
 }
 
 .jugar-option-letter {

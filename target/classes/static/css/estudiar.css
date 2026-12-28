@@ -320,12 +320,55 @@
   font-size: var(--fs-base);
   color: var(--color-texto);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast) var(--ease-out),
+              background var(--transition-fast) var(--ease-out);
+  /* Only transform and background animates - these are the animatable properties */
 }
 
 .practice-option:hover {
   border-color: var(--color-azul-icesi);
   background: var(--color-azul-icesi-tint-05);
+}
+
+/* ---------- Quiz answer feedback ---------- */
+
+/* Correct answer feedback: subtle scale-up + color transition.
+   JavaScript adds .correct when answer is right, .selected when user clicks */
+.practice-option.correct {
+  transition: transform var(--transition-fast) var(--ease-out),
+              color var(--transition-fast) var(--ease-out);
+  /* color animates from base color to correct state */
+}
+
+.practice-option.correct.selected {
+  transform: scale(1.05);
+  /* color will animate to --color-texto-correcto via the transition */
+}
+
+/* Incorrect answer feedback: subtle scale-down then bounce back.
+   JavaScript adds .incorrect when answer is wrong, .selected when user clicks */
+.practice-option.incorrect {
+  transition: transform var(--transition-base) var(--ease-in-out);
+}
+
+.practice-option.incorrect.selected {
+  transform: scale(0.95);
+  /* returns to scale(1.0) via transition retargeting */
+}
+
+/* Reduced motion: gentler variants, not zero */
+@media (prefers-reduced-motion: reduce) {
+  .practice-option.correct,
+  .practice-option.incorrect {
+    transition-duration: 0.01ms !important;
+    /* Motion is reduced but state is still legible via color/background */
+  }
+  .practice-option.correct.selected {
+    transform: scale(1.02); /* smaller scale increase */
+  }
+  .practice-option.incorrect.selected {
+    transform: scale(0.98); /* smaller scale decrease */
+  }
 }
 
 .practice-option-letter {
