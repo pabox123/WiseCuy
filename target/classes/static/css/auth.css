@@ -90,13 +90,13 @@
 }
 
 .auth-error {
-  color: #8a251c;
-  background: #fff0ed;
+  color: var(--color-texto-error-full);
+  background: var(--color-fondo-error);
 }
 
 .auth-notice {
-  color: #205a37;
-  background: #e9f7ee;
+  color: var(--color-texto-correcto);
+  background: var(--color-fondo-exito);
 }
 
 .auth-switch a,

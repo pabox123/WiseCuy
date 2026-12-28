@@ -4,6 +4,7 @@ import edu.icesi.wisecuy.dto.*;
 import edu.icesi.wisecuy.model.*;
 import edu.icesi.wisecuy.repository.*;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,7 +12,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class TiendaService {
-    public static final int CUYPOINTS_POR_PUNTO_COLOMBIA = 200;
+    @Value("${wisecuy.tienda.cuypoints-por-punto-colombia}")
+    private int cuypointsPorPuntoColombia;
     private final AvatarRepository avatars;
     private final UserAvatarRepository inventory;
     private final UserRepository users;
@@ -48,8 +50,8 @@ public class TiendaService {
 
     public ConversionDto convertir(long cuypoints) {
         validarConversion(cuypoints);
-        return new ConversionDto(cuypoints, cuypoints / CUYPOINTS_POR_PUNTO_COLOMBIA,
-                CUYPOINTS_POR_PUNTO_COLOMBIA);
+        return new ConversionDto(cuypoints, cuypoints / cuypointsPorPuntoColombia,
+                cuypointsPorPuntoColombia);
     }
 
     @Transactional
@@ -71,10 +73,10 @@ public class TiendaService {
     }
 
     private void validarConversion(long cuypoints) {
-        if (cuypoints < CUYPOINTS_POR_PUNTO_COLOMBIA ||
-                cuypoints % CUYPOINTS_POR_PUNTO_COLOMBIA != 0)
+        if (cuypoints < cuypointsPorPuntoColombia ||
+                cuypoints % cuypointsPorPuntoColombia != 0)
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Los CuyPoints deben ser un múltiplo de 200");
+                    "Los CuyPoints deben ser un múltiplo de " + cuypointsPorPuntoColombia);
     }
 
     private SolicitudPagoDto pagoDto(SolicitudPago solicitud) {

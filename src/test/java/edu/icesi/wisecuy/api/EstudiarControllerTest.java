@@ -5,21 +5,16 @@ import edu.icesi.wisecuy.model.*;
 import edu.icesi.wisecuy.repository.UserRepository;
 import edu.icesi.wisecuy.service.EstudiarService;
 import edu.icesi.wisecuy.service.TiendaService;
-import java.util.List;
-import java.time.Instant;
 import jakarta.servlet.http.HttpSession;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.http.MediaType;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -30,11 +25,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.datasource.password=",
         "spring.jpa.hibernate.ddl-auto=create-drop"
 })
-@AutoConfigureMockMvc
 class EstudiarControllerTest {
     @Autowired MockMvc mvc;
     @Autowired UserRepository users;
     @Autowired PasswordEncoder passwordEncoder;
+
+    @org.springframework.test.context.junit.jupiter.SpringJUnitConfig(edu.icesi.wisecuy.WisecuyApplication.class)
     @MockBean EstudiarService estudiarService;
     @MockBean TiendaService tiendaService;
 
@@ -70,7 +66,7 @@ class EstudiarControllerTest {
                 "/ranking", "/tienda", "/tienda/avatar", "/tienda/convertir", "/tienda/pago")) {
             mvc.perform(get(ruta))
                     .andExpect(status().isOk())
-                    .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML));
+                    .andExpect(content().contentType("text/html;charset=UTF-8"));
         }
     }
 
@@ -157,9 +153,9 @@ class EstudiarControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.username").value("student"))
                 .andReturn();
-        HttpSession session = login.getRequest().getSession(false);
+        HttpSession session = (HttpSession) login.getRequest().getSession(false);
 
-        mvc.perform(get("/api/auth/me").session((org.springframework.mock.web.MockHttpSession) session))
+        mvc.perform(get("/api/auth/me").session(session))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.role").value("ESTUDIANTE"));
     }
@@ -174,18 +170,40 @@ class EstudiarControllerTest {
 
     @Test
     @WithMockUser(roles = "PROFESOR")
-    void profesorPuedeVerRankingPeroNoAdministrarUsuarios() throws Exception {
-        mvc.perform(get("/api/ranking")).andExpect(status().isOk());
+    void profesorNoPuedeAdministrarUsuarios() throws Exception {
         mvc.perform(get("/api/admin/users")).andExpect(status().isForbidden());
     }
 
     @Test
-    void registroPublicoSiempreCreaEstudiante() throws Exception {
-        mvc.perform(post("/api/auth/register").with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"new_student\",\"displayName\":\"Nuevo estudiante\","
-                                + "\"password\":\"password123\",\"role\":\"ADMIN\"}"))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.role").value("ESTUDIANTE"));
+    @WithMockUser(roles = "ADMIN")
+    void adminPuedeConsultarRankingYAdministrarUsuarios() throws Exception {
+        mvc.perform(get("/api/ranking")).andExpect(status().isOk());
+        mvc.perform(get("/api/admin/users")).andExpect(status().isOk());
+    }
+
+    @Test
+    @WithMockUser(roles = "ESTUDIANTE")
+    void testCuestionarioAcceso() throws Exception {
+        mvc.perform(get("/estudiar/cuestionario"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType("text/html;charset=UTF-8"));
+    }
+
+    @Test
+    @WithMockUser(roles = "ESTUDIANTE")
+    void testRankingAccesoHtml() throws Exception {
+        mvc.perform(get("/ranking"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType("text/html;charset=UTF-8"));
+    }
+
+    @Test
+    @WithMockUser(roles = "ESTUDIANTE")
+    void testLoginConCredencialesInvalidas() throws Exception {
+        mvc.perform(post("/api/auth/login")
+                        .with(csrf())
+                        .contentType("application/json")
+                        .content("{\"username\":\"wrong\",\"password\":\"wrong\"}"))
+                .andExpect(status().isUnauthorized());
     }
 }

@@ -27,14 +27,24 @@
   --color-texto-secundario: #626366;
   --color-texto-correcto: #22673e;
   --color-texto-error: #a6411f;
+  --color-texto-error-full: #8a251c;
   --color-texto-acento: #5d39aa;
   --color-texto-sobre-azul: var(--color-blanco);
   --color-texto-sobre-amarillo: var(--color-negro);
+  --color-fondo-error: #fff0ed;
+  --color-fondo-exito: #e9f7ee;
+  --color-fondo-oro: #fff3cd;
   --color-acento-correcto: var(--color-verde-icesi);
   --color-acento-incorrecto: var(--color-naranja-icesi);
   --color-acento-ia-online: var(--color-morado-icesi);
   --color-acento-cuypoints: var(--color-amarillo-icesi);
   --color-acento-cuypoints-texto: var(--color-negro);
+  --color-oro: #ffd700;
+  --color-plata: #c0c0c0;
+  --color-bronce: #cd7f32;
+  --color-oro-texto: #765500;
+  --color-plata-texto: #555555;
+  --color-bronce-texto: #7a4511;
 
   --font-family-base: 'Plus Jakarta Sans', Arial, sans-serif;
   --font-weight-regular: 400;

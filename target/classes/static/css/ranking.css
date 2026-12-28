@@ -96,9 +96,9 @@
   flex-shrink: 0;
 }
 
-.top10-position.gold { background: #fff3cd; color: #b8860b; }
-.top10-position.silver { background: #e2e2e2; color: #888; }
-.top10-position.bronze { background: #f5e6d3; color: #cd7f32; }
+.top10-position.gold { background: var(--color-fondo-oro); color: var(--color-oro-texto); }
+.top10-position.silver { background: var(--color-plata); color: var(--color-plata-texto); }
+.top10-position.bronze { background: var(--color-bronce); color: var(--color-bronce-texto); }
 
 .top10-name {
   flex: 1;
@@ -194,9 +194,9 @@
   border-radius: inherit;
 }
 
-.podium-place.first .podium-avatar { border-color: #ffd700; }
-.podium-place.second .podium-avatar { border-color: #c0c0c0; }
-.podium-place.third .podium-avatar { border-color: #cd7f32; }
+.podium-place.first .podium-avatar { border-color: var(--color-oro); }
+.podium-place.second .podium-avatar { border-color: var(--color-plata); }
+.podium-place.third .podium-avatar { border-color: var(--color-bronce); }
 
 .podium-name {
   font-weight: var(--font-weight-bold);

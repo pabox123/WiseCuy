@@ -186,7 +186,7 @@
 
 .play-option.online .play-option-icon {
   background: rgba(76, 185, 121, 0.1);
-  color: #236d43;
+  color: var(--color-texto-secundario);
 }
 
 @media (max-width: 768px) {

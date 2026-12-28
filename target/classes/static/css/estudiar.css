@@ -397,8 +397,8 @@
 }
 
 .api-feedback.is-error {
-  color: #8a251c;
-  background: #fff0ed;
+  color: var(--color-texto-error-full);
+  background: var(--color-fondo-error);
 }
 
 .activity-empty {
